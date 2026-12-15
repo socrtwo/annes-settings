@@ -1,0 +1,69 @@
+{
+  "name": "annes-settings",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Anne's Settings: an original open-source Android settings explorer that reads, explains, changes, snapshots and restores every System, Secure and Global setting, and notifies you when an OS update adds new ones. Part of the Anne's Office suite.",
+  "keywords": [
+    "annes-settings",
+    "annes-office-suite",
+    "android",
+    "android-settings",
+    "settings-editor",
+    "secure-settings",
+    "global-settings",
+    "system-settings",
+    "write-secure-settings",
+    "adb",
+    "shizuku",
+    "settings-backup",
+    "settings-diff",
+    "office-suite",
+    "offline",
+    "clean-room"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Paul D Pruitt"
+  },
+  "homepage": "https://github.com/socrtwo/annes-settings",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/socrtwo/annes-settings.git"
+  },
+  "bugs": {
+    "url": "https://github.com/socrtwo/annes-settings/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "plan": "python3 scripts/gen-plan.py",
+    "validate": "python3 scripts/gen-plan.py --check",
+    "catalog": "python3 scripts/gen-catalog.py",
+    "icons": "node scripts/gen-icons.mjs",
+    "e2e": "node tests/e2e/smoke.mjs",
+    "cap:sync": "npm run build && npx cap sync android",
+    "android:build": "npm run build && npx cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/share": "^8.0.3",
+    "material-symbols": "^0.49.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.6",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.0"
+  }
+}

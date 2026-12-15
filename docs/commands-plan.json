@@ -1,0 +1,913 @@
+{
+  "app": "Anne's Settings",
+  "generatedFrom": "docs/commands-plan.src.txt",
+  "origins": {
+    "NEW": "An Anne's Settings idea",
+    "SUITE": "Shared with the other Anne's Office apps (shell, files, AI providers, updates)",
+    "AOSP": "Android's own Settings provider and permission screens",
+    "ADB": "The settings and pm commands of the Android shell (adb shell settings list/get/put/delete)",
+    "SHZ": "Shizuku, which lets an app run shell commands with the shell user's permissions",
+    "GENAI": "Generative AI assistants"
+  },
+  "tabs": [
+    {
+      "key": "file",
+      "name": "File",
+      "description": "Snapshots of the device's settings: take, open, compare, restore and export; options",
+      "groups": [
+        {
+          "name": "Snapshots",
+          "commands": [
+            {
+              "id": "file.snapshot",
+              "label": "Take Snapshot",
+              "shortcut": "Ctrl+S",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "records every readable key and value in all three tables, with the device's build fingerprint",
+              "inTabs": true
+            },
+            {
+              "id": "file.open",
+              "label": "Open Snapshot…",
+              "shortcut": "Ctrl+O",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "a .settings.json file from this or another device",
+              "inTabs": true
+            },
+            {
+              "id": "file.snapshots",
+              "label": "Saved Snapshots",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "list, rename and delete snapshots kept in the app",
+              "inTabs": true
+            },
+            {
+              "id": "file.compare",
+              "label": "Compare with Device",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "added, removed and changed keys between a snapshot and the device now",
+              "inTabs": true
+            },
+            {
+              "id": "file.restore",
+              "label": "Restore from Snapshot…",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "writes the snapshot's values back, after showing exactly which keys will change; needs write access",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Export",
+          "commands": [
+            {
+              "id": "file.export",
+              "label": "Export Snapshot…",
+              "shortcut": "Ctrl+E",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": ".settings.json, readable by Open Snapshot",
+              "inTabs": true
+            },
+            {
+              "id": "file.exportCsv",
+              "label": "Export as CSV…",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "namespace, key, value, description",
+              "inTabs": true
+            },
+            {
+              "id": "file.exportAdb",
+              "label": "Export as ADB Script…",
+              "shortcut": "",
+              "origins": [
+                "ADB"
+              ],
+              "notes": "a shell script of settings put commands that recreates the shown values from a computer or Termux",
+              "inTabs": true
+            },
+            {
+              "id": "file.exportAdbChanges",
+              "label": "Export Changes as ADB Script…",
+              "shortcut": "",
+              "origins": [
+                "ADB",
+                "NEW"
+              ],
+              "notes": "only the keys you changed in Anne's Settings, with an undo script beside it",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Options",
+          "commands": [
+            {
+              "id": "file.options",
+              "label": "Options…",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "background checks, notifications, update checks, confirmations",
+              "inTabs": true
+            },
+            {
+              "id": "file.about",
+              "label": "About Anne's Settings",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "home",
+      "name": "Home",
+      "description": "Browse, search, read and change settings",
+      "groups": [
+        {
+          "name": "Tables",
+          "commands": [
+            {
+              "id": "home.nsAll",
+              "label": "All Tables",
+              "shortcut": "Ctrl+0",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "home.nsSystem",
+              "label": "System",
+              "shortcut": "Ctrl+1",
+              "origins": [
+                "AOSP"
+              ],
+              "notes": "Settings.System: user preferences such as brightness, sounds and fonts",
+              "inTabs": true
+            },
+            {
+              "id": "home.nsSecure",
+              "label": "Secure",
+              "shortcut": "Ctrl+2",
+              "origins": [
+                "AOSP"
+              ],
+              "notes": "Settings.Secure: per-user settings that apps may read but not write",
+              "inTabs": true
+            },
+            {
+              "id": "home.nsGlobal",
+              "label": "Global",
+              "shortcut": "Ctrl+3",
+              "origins": [
+                "AOSP"
+              ],
+              "notes": "Settings.Global: device-wide settings shared by all users",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Find",
+          "commands": [
+            {
+              "id": "home.find",
+              "label": "Find Setting",
+              "shortcut": "Ctrl+F",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "searches keys, values and descriptions",
+              "inTabs": true
+            },
+            {
+              "id": "home.refresh",
+              "label": "Refresh",
+              "shortcut": "F5",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "reads the device again",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Show",
+          "commands": [
+            {
+              "id": "home.showAll",
+              "label": "Everything",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "every key on the device plus documented keys the device does not report",
+              "inTabs": true
+            },
+            {
+              "id": "home.showDocumented",
+              "label": "Documented Only",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "keys described in the Android source",
+              "inTabs": true
+            },
+            {
+              "id": "home.showUndocumented",
+              "label": "Undocumented Only",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "keys the device has that the Android source does not list: manufacturer and carrier settings",
+              "inTabs": true
+            },
+            {
+              "id": "home.showMissing",
+              "label": "Not on This Device",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "documented keys this device does not report (not set, removed, or not readable)",
+              "inTabs": true
+            },
+            {
+              "id": "home.showPublic",
+              "label": "Public SDK Keys Only",
+              "shortcut": "",
+              "origins": [
+                "AOSP"
+              ],
+              "notes": "keys that are part of the public Android SDK",
+              "inTabs": true
+            },
+            {
+              "id": "home.showHidden",
+              "label": "Hidden Keys Only",
+              "shortcut": "",
+              "origins": [
+                "AOSP"
+              ],
+              "notes": "keys marked @hide in the Android source",
+              "inTabs": true
+            },
+            {
+              "id": "home.showNewInVersion",
+              "label": "New in This Android Version",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "keys first declared in the Android version the device runs",
+              "inTabs": true
+            },
+            {
+              "id": "home.showFavorites",
+              "label": "Favorites",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "home.showChanged",
+              "label": "Changed by Me",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "keys changed from Anne's Settings, with their earlier values",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Setting",
+          "commands": [
+            {
+              "id": "home.edit",
+              "label": "Edit Value…",
+              "shortcut": "Enter",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "checks the value against the key's known type before writing",
+              "inTabs": true
+            },
+            {
+              "id": "home.addKey",
+              "label": "Add Key…",
+              "shortcut": "Ctrl+N",
+              "origins": [
+                "ADB"
+              ],
+              "notes": "creates a key in a table (settings put); needs shell access for most keys",
+              "inTabs": true
+            },
+            {
+              "id": "home.deleteKey",
+              "label": "Delete Key…",
+              "shortcut": "Delete",
+              "origins": [
+                "ADB"
+              ],
+              "notes": "removes a key (settings delete); needs shell access",
+              "inTabs": true
+            },
+            {
+              "id": "home.revert",
+              "label": "Revert to Earlier Value",
+              "shortcut": "Ctrl+Z",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "puts back the value from before your last change to this key",
+              "inTabs": true
+            },
+            {
+              "id": "home.favorite",
+              "label": "Add to Favorites",
+              "shortcut": "Ctrl+D",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Copy",
+          "commands": [
+            {
+              "id": "home.copyKey",
+              "label": "Copy Key",
+              "shortcut": "Ctrl+C",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "home.copyValue",
+              "label": "Copy Value",
+              "shortcut": "Ctrl+Shift+C",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "home.copyAdb",
+              "label": "Copy ADB Command",
+              "shortcut": "",
+              "origins": [
+                "ADB"
+              ],
+              "notes": "adb shell settings put … for the selected key and its current value",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "watch",
+      "name": "Watch",
+      "description": "Find new settings after Android updates and watch values change",
+      "groups": [
+        {
+          "name": "Android Updates",
+          "commands": [
+            {
+              "id": "watch.scan",
+              "label": "Check for New Settings Now",
+              "shortcut": "F9",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "compares the device's keys with the last baseline and lists what appeared or disappeared",
+              "inTabs": true
+            },
+            {
+              "id": "watch.newSettings",
+              "label": "New Settings",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "keys that appeared since the baseline, with the Android update that brought them",
+              "inTabs": true
+            },
+            {
+              "id": "watch.acknowledge",
+              "label": "Accept as Baseline",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "clears the new-settings list and records the device as it is now",
+              "inTabs": true
+            },
+            {
+              "id": "watch.versionAdds",
+              "label": "What This Android Version Added",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "documented keys added by each Android version up to the device's",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Live",
+          "commands": [
+            {
+              "id": "watch.live",
+              "label": "Watch Changes Live",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "lists every setting the system or another app changes while Anne's Settings is open",
+              "inTabs": true
+            },
+            {
+              "id": "watch.clearLive",
+              "label": "Clear Live List",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Background",
+          "commands": [
+            {
+              "id": "watch.background",
+              "label": "Background Checks",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "after every restart, after an Android update and once a day; posts a notification when new settings appear",
+              "inTabs": true
+            },
+            {
+              "id": "watch.notifyValues",
+              "label": "Notify on Value Changes",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "also notifies when a favorite setting's value changes in the background",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "access",
+      "name": "Access",
+      "description": "How much Anne's Settings may read and write, and how to give it more",
+      "groups": [
+        {
+          "name": "Status",
+          "commands": [
+            {
+              "id": "access.status",
+              "label": "Access Status",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "read and write access for each table and which method is in use",
+              "inTabs": true
+            },
+            {
+              "id": "access.test",
+              "label": "Test Write Access",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "writes a value and puts it back to prove a table is writable",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Grant",
+          "commands": [
+            {
+              "id": "access.writeSystem",
+              "label": "Allow Modify System Settings",
+              "shortcut": "",
+              "origins": [
+                "AOSP"
+              ],
+              "notes": "opens Android's own permission screen for Settings.System",
+              "inTabs": true
+            },
+            {
+              "id": "access.adbGrant",
+              "label": "Grant Secure Access with ADB…",
+              "shortcut": "",
+              "origins": [
+                "ADB"
+              ],
+              "notes": "shows and copies the pm grant command for WRITE_SECURE_SETTINGS, for a computer or Termux with wireless debugging",
+              "inTabs": true
+            },
+            {
+              "id": "access.shizuku",
+              "label": "Use Shizuku",
+              "shortcut": "",
+              "origins": [
+                "SHZ"
+              ],
+              "notes": "full shell access for reading hidden keys and adding or deleting keys",
+              "inTabs": true
+            },
+            {
+              "id": "access.shizukuGrant",
+              "label": "Grant Secure Access with Shizuku",
+              "shortcut": "",
+              "origins": [
+                "SHZ",
+                "NEW"
+              ],
+              "notes": "grants WRITE_SECURE_SETTINGS to the app once, through Shizuku, so writing works without Shizuku later",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tools",
+      "name": "Tools",
+      "description": "Catalog and app updates, device facts",
+      "groups": [
+        {
+          "name": "Updates",
+          "commands": [
+            {
+              "id": "tools.updateCatalog",
+              "label": "Update Catalog",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "downloads the newest descriptions of settings keys, regenerated weekly from the Android source",
+              "inTabs": true
+            },
+            {
+              "id": "tools.checkUpdate",
+              "label": "Check for App Update",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "compares this version with the newest release on GitHub",
+              "inTabs": true
+            },
+            {
+              "id": "tools.autoUpdate",
+              "label": "Automatic Update Checks",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "checks once a day in the background and notifies; opt-in",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Device",
+          "commands": [
+            {
+              "id": "tools.deviceInfo",
+              "label": "Device Information",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "Android version, API level, security patch, build fingerprint",
+              "inTabs": true
+            },
+            {
+              "id": "tools.openSystemSettings",
+              "label": "Open Android Settings",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "Android's own Settings app",
+              "inTabs": true
+            },
+            {
+              "id": "tools.openDeveloper",
+              "label": "Open Developer Options",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "name": "AI",
+      "description": "Optional AI help: explain settings and find the key for what you want to change",
+      "groups": [
+        {
+          "name": "Ask",
+          "commands": [
+            {
+              "id": "ai.explain",
+              "label": "Explain This Setting",
+              "shortcut": "Ctrl+Shift+E",
+              "origins": [
+                "GENAI"
+              ],
+              "notes": "what the key does, its usual values and the risk of changing it; sends the key, its table and its description, and the value only if you allow it",
+              "inTabs": true
+            },
+            {
+              "id": "ai.find",
+              "label": "Find Setting for…",
+              "shortcut": "Ctrl+Shift+F",
+              "origins": [
+                "GENAI"
+              ],
+              "notes": "describe what you want in plain words; the AI proposes keys, and only keys that exist on this device or in the catalog are shown",
+              "inTabs": true
+            },
+            {
+              "id": "ai.explainNew",
+              "label": "Explain New Settings",
+              "shortcut": "",
+              "origins": [
+                "GENAI",
+                "NEW"
+              ],
+              "notes": "summarizes what an Android update's new keys are for",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Setup",
+          "commands": [
+            {
+              "id": "ai.setup",
+              "label": "AI Setup…",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "provider and API key; the key is kept on this device",
+              "inTabs": true
+            },
+            {
+              "id": "ai.privacy",
+              "label": "AI Privacy…",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "what is sent; values are never sent unless you allow it",
+              "inTabs": true
+            },
+            {
+              "id": "ai.history",
+              "label": "AI History",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "every request and answer in this session",
+              "inTabs": true
+            },
+            {
+              "id": "ai.stop",
+              "label": "Stop",
+              "shortcut": "Esc",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "ai.ensembleMode",
+              "label": "Several AIs at Once",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "ask more than one provider and compare; not yet available here",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "view",
+      "name": "View",
+      "description": "Theme, density and menus",
+      "groups": [
+        {
+          "name": "Show",
+          "commands": [
+            {
+              "id": "view.descriptions",
+              "label": "Descriptions in List",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "a line of description under each key",
+              "inTabs": true
+            },
+            {
+              "id": "view.menuBar",
+              "label": "Menu Bar",
+              "shortcut": "Alt+M",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "classic menu bar with one menu per tab",
+              "inTabs": true
+            },
+            {
+              "id": "view.commandSearch",
+              "label": "Command Search",
+              "shortcut": "Alt+Q",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "find any command by name",
+              "inTabs": true
+            }
+          ]
+        },
+        {
+          "name": "Theme",
+          "commands": [
+            {
+              "id": "view.themeLight",
+              "label": "Light",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "view.themeDark",
+              "label": "Dark",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "view.themeContrast",
+              "label": "High Contrast",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "view.themeSystem",
+              "label": "Follow System",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "help",
+      "name": "Help",
+      "description": "Help, version and issues",
+      "groups": [
+        {
+          "name": "Help",
+          "commands": [
+            {
+              "id": "help.help",
+              "label": "Help",
+              "shortcut": "F1",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "help.whatsNew",
+              "label": "What's New",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "help.issue",
+              "label": "Report an Issue",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "opens the GitHub issue page",
+              "inTabs": true
+            },
+            {
+              "id": "help.source",
+              "label": "Source Code",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            },
+            {
+              "id": "help.licenses",
+              "label": "Licenses",
+              "shortcut": "",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "the app is MIT-licensed; setting descriptions come from the Android Open Source Project (Apache 2.0)",
+              "inTabs": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

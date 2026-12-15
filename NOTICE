@@ -1,0 +1,15 @@
+Anne's Settings
+Copyright (c) 2026 Paul D Pruitt. Released under the MIT License (see LICENSE).
+
+This product includes data derived from the Android Open Source Project:
+  public/catalog.json — setting keys, constant names and descriptions extracted from
+  frameworks/base/core/java/android/provider/Settings.java, Android 5.0 through 16.
+  Copyright (C) The Android Open Source Project.
+  Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+  The descriptions were reformatted (comment markup removed); their wording is unchanged.
+
+The Android app uses:
+  Shizuku API and provider (dev.rikka.shizuku) — Apache License 2.0
+  Capacitor (@capacitor/*) — MIT License
+  AndroidX WorkManager and Core — Apache License 2.0
+  Material Symbols — Apache License 2.0

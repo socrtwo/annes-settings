@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><g transform="translate(256 256) scale(.62) translate(-256 -256)">
+  
+  <!-- the settings: a card with three sliders, one per table (System, Secure, Global) -->
+  <rect x="70" y="128" width="268" height="268" rx="22" fill="#fff"/>
+  <path d="M106 196 H302 M106 262 H302 M106 328 H302" stroke="#2F6F73" stroke-width="12" stroke-linecap="round" opacity=".35"/>
+  <path d="M106 196 H236 M106 262 H156 M106 328 H262" stroke="#2F6F73" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="236" cy="196" r="20" fill="#fff" stroke="#1F4C4F" stroke-width="9"/>
+  <circle cx="156" cy="262" r="20" fill="#fff" stroke="#1F4C4F" stroke-width="9"/>
+  <circle cx="262" cy="328" r="20" fill="#fff" stroke="#1F4C4F" stroke-width="9"/>
+  <!-- a new setting: the badge -->
+  <circle cx="336" cy="392" r="38" fill="#F2B233" stroke="#fff" stroke-width="8"/>
+  <path d="M336 372 V412 M316 392 H356" stroke="#1F4C4F" stroke-width="9" stroke-linecap="round"/>
+  <!-- the suite quill -->
+  <g>
+    <path d="M436 70 C 376 84 316 140 290 214 C 274 260 268 300 270 338 C 300 300 330 280 360 262 C 330 262 312 262 300 258 C 336 240 368 218 392 188 C 368 190 350 190 336 186 C 378 160 410 120 436 70 Z" fill="#fff" stroke="#1F4C4F" stroke-width="8" stroke-linejoin="round" transform="translate(42 -22) scale(.62) translate(190 40)"/>
+  </g>
+</g></svg>

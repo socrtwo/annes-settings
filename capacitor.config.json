@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.socrtwo.annessettings",
+  "appName": "Anne's Settings",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
