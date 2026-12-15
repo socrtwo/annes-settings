@@ -1,6 +1,6 @@
 {
   "name": "annes-settings",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Anne's Settings: an original open-source Android settings explorer that reads, explains, changes, snapshots and restores every System, Secure and Global setting, and notifies you when an OS update adds new ones. Part of the Anne's Office suite.",
   "keywords": [

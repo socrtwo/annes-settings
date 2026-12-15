@@ -1,8 +1,12 @@
 # Roadmap
 
-## 0.1.0 (this version)
+## 0.2.0 (this version)
 
-Everything in the README's *What it does*. 73 of 74 planned commands.
+Everything in the README's *What it does*: typed controls for every key. 74 of 75 planned commands.
+
+## 0.1.0
+
+First version: browse, explain, raw edit, snapshots, watch, access, updates, AI.
 
 ## Next
 
@@ -11,6 +15,7 @@ Everything in the README's *What it does*. 73 of 74 planned commands.
 - **Descriptions for common manufacturer keys**, contributed by users (a separate, clearly marked catalog section; never mixed with the AOSP text).
 - **Settings.Config / DeviceConfig flags** (`device_config list` through Shizuku): a fourth table for feature flags.
 - **In-app APK update**: download the release APK and hand it to Android's installer (needs `REQUEST_INSTALL_PACKAGES`), instead of opening the release page.
+- **More hand-made controls** for common manufacturer keys (Samsung One UI, Xiaomi HyperOS, Pixel), contributed from real devices.
 - **Profiles**: named sets of values (for example *Battery saver*, *Presentation*) applied in one step, with an undo.
 - **Suite**: add Anne's Settings to Anne's Office `suite.json` (Android only); share the AI provider setup with the other apps.
 - **Several AIs at Once**, as in the other suite apps.

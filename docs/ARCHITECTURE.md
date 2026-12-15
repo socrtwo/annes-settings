@@ -41,11 +41,21 @@ Results accumulate in `files/pending.json` until *Accept as Baseline*. A notific
 `scripts/gen-catalog.py` fetches `Settings.java` for every release tag in `RELEASES` (GitHub's AOSP mirror, falling back to android.googlesource.com), parses the top-level `public static final String` constants of `System`, `Secure` and `Global` with their documentation comments and annotations, and writes `public/catalog.json`:
 
 ```json
-{ "format": "annes-settings-catalog", "version": 1, "latestApi": 36, "releases": [...], "count": 1363,
-  "keys": [{ "ns": "global", "key": "adb_enabled", "const": "ADB_ENABLED", "since": 21, "readable": true, "desc": "..." }] }
+{ "format": "annes-settings-catalog", "version": 2, "latestApi": 36, "releases": [...], "count": 1363,
+  "keys": [{ "ns": "global", "key": "adb_enabled", "const": "ADB_ENABLED", "since": 21, "readable": true, "ctl": { "t": "bool", "src": "validator" }, "desc": "..." }] }
 ```
 
 Fields per key: `since` (first API level that declares it), `removedAfter` (last one, if removed), `hidden`, `readable`, `systemApi`, `deprecated`, `deprecatedNote`, `desc`. The *Catalog* workflow rebuilds it weekly; the app prefers whichever of the packaged and downloaded catalogs covers the newer Android version.
+
+## Controls
+
+`src/core/controls.ts` picks one control per key, strongest source first:
+
+1. `CURATED`: hand-written controls for well-known keys, with labels, units and ranges.
+2. The catalog's `ctl`, written by `scripts/gen-catalog.py` from the newest release's SettingsProvider validators (`packages/SettingsProvider/src/android/provider/settings/validators/*`): `BOOLEAN_VALIDATOR` → switch, `InclusiveIntegerRangeValidator`/`InclusiveFloatRangeValidator` → slider or stepper, `DiscreteValueValidator` → radio buttons or drop-down, `DiscreteValueIntegerListValidator` → checkboxes, list validators → list editor, URI/component/package/IP/locale/JSON → checked text fields. Value names come from int constants named after the key (`LOCATION_MODE_OFF = 0` → "Off"; a longer key's constants are skipped) or from descriptions such as "0 = off, 1 = on".
+3. Guesses from the value (`0`/`1`, `true`/`false`, integers, floats, colors, components, package lists), the key name (`_enabled`, `_timeout_ms`, `_percent`, `scale`) and the description.
+
+`src/ui/controls.ts` draws them. Values are written in the form Android stores (floats keep a decimal point, `f` suffixes are kept). Every write goes through `app.setValue` → `app.write`, which records the earlier value.
 
 ## Snapshot file (`.settings.json`)
 

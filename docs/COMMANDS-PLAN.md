@@ -2,7 +2,7 @@
 
 > **Plan. Generated file:** edit [commands-plan.src.txt](commands-plan.src.txt) and run `python3 scripts/gen-plan.py`. This is the inventory the command registry is built from. A command is registered in the app only when it works; [COMMANDS.md](COMMANDS.md) lists which are implemented.
 
-**74 commands** on 8 tabs. Every command can go on the Quick Access Bar, on a custom tab, in the classic menu bar, on a keyboard shortcut or in a macro, and is found by command search (Alt+Q). The classic menu bar has one menu per tab, including an **AI** menu. Shortcuts are planned defaults and can all be rebound.
+**75 commands** on 8 tabs. Every command can go on the Quick Access Bar, on a custom tab, in the classic menu bar, on a keyboard shortcut or in a macro, and is found by command search (Alt+Q). The classic menu bar has one menu per tab, including an **AI** menu. Shortcuts are planned defaults and can all be rebound.
 
 ## Origins
 
@@ -25,7 +25,7 @@
 | [Access](#access) | 6 | How much Anne's Settings may read and write, and how to give it more |
 | [Tools](#tools) | 6 | Catalog and app updates, device facts |
 | [AI](#ai) | 8 | Optional AI help: explain settings and find the key for what you want to change |
-| [View](#view) | 7 | Theme, density and menus |
+| [View](#view) | 8 | Theme, density and menus |
 | [Help](#help) | 5 | Help, version and issues |
 
 ## File
@@ -96,7 +96,7 @@ Browse, search, read and change settings.
 
 | Command | Id | Shortcut | Origins | Notes |
 |---|---|---|---|---|
-| Edit Value… | `home.edit` | `Enter` | SUITE | checks the value against the key's known type before writing |
+| Edit Raw Value… | `home.edit` | `Enter` | ADB | type any value, bypassing the setting's control; checked against the key's kind before writing |
 | Add Key… | `home.addKey` | `Ctrl+N` | ADB | creates a key in a table (settings put); needs shell access for most keys |
 | Delete Key… | `home.deleteKey` | `Delete` | ADB | removes a key (settings delete); needs shell access |
 | Revert to Earlier Value | `home.revert` | `Ctrl+Z` | NEW | puts back the value from before your last change to this key |
@@ -208,6 +208,7 @@ Theme, density and menus.
 | Command | Id | Shortcut | Origins | Notes |
 |---|---|---|---|---|
 | Descriptions in List | `view.descriptions` |  | NEW | a line of description under each key |
+| Controls in List | `view.inlineControls` |  | NEW | switches and drop-downs right in the list, so common settings change with one tap |
 | Menu Bar | `view.menuBar` | `Alt+M` | SUITE | classic menu bar with one menu per tab |
 | Command Search | `view.commandSearch` | `Alt+Q` | SUITE | find any command by name |
 

@@ -1,6 +1,7 @@
 {
 "format":"annes-settings-catalog",
-"version":1,
+"version":2,
+"controls":"ctl: value rules from SettingsProvider validators (src \"validator\"), or value labels from Settings.java constants or descriptions",
 "latestApi":36,
 "releases":[
 {
@@ -103,6 +104,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Feature flag to enable or disable the activity starts logging feature. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -112,6 +127,10 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not adaptive battery feature is enabled by user. Platform will turn on this feature if both this flag and #APP_STANDBY_ENABLED is on. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -155,6 +174,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether users are allowed to add more users or guest from lockscreen. Type: int"
 },
 {
@@ -164,6 +187,12 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":100,
+"src":"validator"
+},
 "desc":"The usage amount of advanced battery. The value is 0~100."
 },
 {
@@ -360,6 +389,10 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not app auto restriction is enabled. When it is enabled, settings app will auto restrict the app if it has bad behavior (e.g. hold wakelock for long time). Type: boolean (0 for false, 1 for true) Default: 1"
 },
 {
@@ -405,6 +438,20 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not App Standby feature is enabled by system. This controls throttling of apps based on usage patterns and predictions. Platform will turn on this feature if both this flag and #ADAPTIVE_BATTERY_MANAGEMENT_ENABLED is on. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -424,6 +471,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use AudioManager#isRampingRingerEnabled() instead",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether applying ramping ringer on incoming phone call ringtone. 1 = apply ramping ringer 0 = do not apply ramping ringer"
 },
 {
@@ -442,6 +493,10 @@
 "since":31,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not user-disabled HDR formats are allowed. The value is boolean (1 or 0). The value '1' means the user preference for disabling a format is ignored, and the disabled formats are still reported to apps (if supported by the display). The value '0' means the user-disabled formats are not reported to apps, even if the display supports them. The list of formats disabled by the user are contained in the USER_DISABLED_HDR_FORMATS setting. This list is treated as empty when the value of this setting is '1'."
 },
 {
@@ -451,6 +506,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Enable ART bytecode verification verifications for debuggable apps. 0 = disable, 1 = enable."
 },
 {
@@ -510,6 +579,10 @@
 "const":"AUTO_TIME",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Value to specify if the device's UTC system clock should be set automatically, e.g. using telephony signals like NITZ, or other sources like GNSS or NTP. Prefer android.app.time.TimeManager API calls to determine the state of automatic time detection instead of directly observing this setting as it may be ignored by the time_detector service under various conditions. 1=yes, 0=no (manual)"
 },
 {
@@ -518,6 +591,10 @@
 "const":"AUTO_TIME_ZONE",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Value to specify if the device's time zone system property should be set automatically, e.g. using telephony signals like MCC and NITZ, or other mechanisms like the location. Prefer android.app.time.TimeManager API calls to determine the state of automatic time zone detection instead of directly observing this setting as it may be ignored by the time_zone_detector service under various conditions. 1=yes, 0=no (manual)."
 },
 {
@@ -574,6 +651,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether battery saver is currently set to trigger based on percentage, dynamic power savings trigger, or none. See AutoPowerSaveModeTriggers for accepted values."
 },
 {
@@ -594,6 +675,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether aware is available in the current location."
 },
 {
@@ -612,6 +697,20 @@
 "since":29,
 "removedAfter":29,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether the backup system service supports multiple users (0 = disabled, 1 = enabled). If disabled, the service will only be active for the system user."
 },
 {
@@ -999,6 +1098,10 @@
 "const":"BLUETOOTH_ON",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether bluetooth is enabled/disabled 0=disabled. 1=enabled."
 },
 {
@@ -1039,6 +1142,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use android.provider.Settings.Secure#BUGREPORT_IN_POWER_MENU instead",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When the user has enable the option to have a \"bug report\" command in the power menu."
 },
 {
@@ -1047,6 +1154,20 @@
 "const":"BYPASS_DEVICE_POLICY_MANAGEMENT_ROLE_QUALIFICATIONS",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether bypassing the device policy management role holder qualification is allowed, (0 = false, 1 = true)."
 },
 {
@@ -1065,6 +1186,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"CDMA only settings Whether the auto retry is enabled. The value is boolean (1 or 0)."
 },
 {
@@ -1121,6 +1246,24 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Ignore"
+],
+[
+"1",
+"Prompt"
+],
+[
+"2",
+"Avoid"
+]
+],
+"src":"constants"
+},
 "desc":"What to do when connecting a network that presents a captive portal. Must be one of the CAPTIVE_PORTAL_MODE_* constants above. The default for this setting is CAPTIVE_PORTAL_MODE_PROMPT."
 },
 {
@@ -1258,6 +1401,10 @@
 "hidden":true,
 "deprecated":true,
 "deprecatedNote":"Use android.provider.Settings.Secure#CHARGING_SOUNDS_ENABLED instead",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to play a sound for charging events."
 },
 {
@@ -1277,6 +1424,10 @@
 "hidden":true,
 "deprecated":true,
 "deprecatedNote":"Use android.provider.Settings.Secure#CHARGING_VIBRATION_ENABLED",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to vibrate for wireless charging events."
 },
 {
@@ -1348,6 +1499,20 @@
 "since":23,
 "readable":true,
 "deprecated":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether to enable contacts metadata syncing or not The value 1 - enable, 0 - disable"
 },
 {
@@ -1356,6 +1521,20 @@
 "const":"CONTACT_METADATA_SYNC_ENABLED",
 "since":24,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether to enable contacts metadata syncing or not The value 1 - enable, 0 - disable"
 },
 {
@@ -1440,6 +1619,20 @@
 "const":"DATA_ROAMING",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not data roaming is enabled. (0 = false, 1 = true) Use TelephonyManager#isDataRoamingEnabled instead of calling via settings."
 },
 {
@@ -1547,6 +1740,24 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Auto"
+],
+[
+"1",
+"Internal"
+],
+[
+"2",
+"Sdcard"
+]
+],
+"src":"description"
+},
 "desc":"Default install location value. 0 = auto, let system decide 1 = internal 2 = sdcard"
 },
 {
@@ -1592,6 +1803,10 @@
 "const":"DEVELOPMENT_SETTINGS_ENABLED",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether user has enabled development settings."
 },
 {
@@ -1600,6 +1815,10 @@
 "const":"DEVICE_CONFIG_SYNC_DISABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not syncs (bulk set operations) for DeviceConfig are currently persistently disabled. This is only used for the persistent mode, until_reboot mode is not stored in settings. The value is boolean (1 or 0). The value '1' means that DeviceConfig#setProperties(DeviceConfig.Properties) will return false."
 },
 {
@@ -1610,6 +1829,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether this device is currently in retail demo mode. If true, the device usage is severely limited. Type: int (0 for false, 1 for true)"
 },
 {
@@ -1652,6 +1875,20 @@
 "const":"DEVICE_PROVISIONED",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether the device has been provisioned (0 = false, 1 = true). On a multiuser device with a separate system user, the screen may be locked as soon as this is set to true and further activities cannot be launched on the system user unless they are marked to show over keyguard."
 },
 {
@@ -1662,6 +1899,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether mobile data should be allowed while the device is being provisioned. This allows the provisioning process to turn off mobile data before the user has an opportunity to set things up, preventing other processes from burning precious bytes before wifi is setup. Type: int (0 for false, 1 for true)"
 },
 {
@@ -1671,6 +1912,20 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether to disable app and notification screen share protections. The value 1 - enable, 0 - disable"
 },
 {
@@ -1680,6 +1935,10 @@
 "since":31,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to disable cross-window blurs. This includes window blur behind, (see LayoutParams#setBlurBehindRadius) and window background blur (see Window#setBackgroundBlurRadius). The value is a boolean (1 or 0)."
 },
 {
@@ -1766,6 +2025,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Use Dock audio output for media: 0 = disabled 1 = enabled"
 },
 {
@@ -1775,6 +2038,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to play a sound for dock events."
 },
 {
@@ -1881,6 +2148,12 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":100,
+"src":"validator"
+},
 "desc":"The setting that backs the disable threshold for the setPowerSavingsWarning api in PowerManager"
 },
 {
@@ -1932,6 +2205,24 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Off"
+],
+[
+"1",
+"Alert"
+],
+[
+"2",
+"Vibrate"
+]
+],
+"src":"validator"
+},
 "desc":"CDMA only settings Emergency Tone 0 = Off 1 = Alert 2 = Vibrate"
 },
 {
@@ -1941,6 +2232,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Off"
+],
+[
+"1",
+"On"
+]
+],
+"src":"constants"
+},
 "desc":"android.view.DisplayCutout DisplayCutout emulation mode."
 },
 {
@@ -1977,6 +2282,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable automatic system server heap dumps. This only works on userdebug or eng builds, not on user builds. This is set by the user and overrides the config value. 1 means enable, 0 means disable."
 },
 {
@@ -2004,6 +2313,20 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether to enable cellular on boot. The value 1 - enable, 0 - disable"
 },
 {
@@ -2031,6 +2354,20 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Toggle to enable/disable the entire ephemeral feature. By default, ephemeral is enabled. Set to zero to disable. Type: int (0 for false, 1 for true)"
 },
 {
@@ -2049,6 +2386,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"No"
+],
+[
+"1",
+"Yes"
+]
+],
+"src":"description"
+},
 "desc":"Enable GNSS Raw Measurements Full Tracking? 0 = no 1 = yes"
 },
 {
@@ -2058,6 +2409,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"No"
+],
+[
+"1",
+"Yes"
+]
+],
+"src":"description"
+},
 "desc":"Allow GPU debug layers? 0 = no 1 = yes"
 },
 {
@@ -2093,6 +2458,20 @@
 "removedAfter":33,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not apps are allowed into the android.app.usage.UsageStatsManager#STANDBY_BUCKET_RESTRICTED bucket. Type: int (0 for false, 1 for true) Default: #DEFAULT_ENABLE_RESTRICTED_BUCKET"
 },
 {
@@ -2120,6 +2499,20 @@
 "since":33,
 "removedAfter":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether to enable the TARE AlarmManager economic policy or not. 1 means enable, 0 means disable."
 },
 {
@@ -2129,6 +2522,20 @@
 "since":33,
 "removedAfter":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether to enable the TARE JobScheduler economic policy or not. 1 means enable, 0 means disable."
 },
 {
@@ -2147,6 +2554,28 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Auto"
+],
+[
+"1",
+"Never"
+],
+[
+"2",
+"Always"
+],
+[
+"3",
+"Manual"
+]
+],
+"src":"validator"
+},
 "desc":"Set to ENCODED_SURROUND_OUTPUT_AUTO, ENCODED_SURROUND_OUTPUT_NEVER, ENCODED_SURROUND_OUTPUT_ALWAYS or ENCODED_SURROUND_OUTPUT_MANUAL"
 },
 {
@@ -2211,6 +2640,20 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether any profile has ever been downloaded onto a eUICC on the device. Used to hide eUICC UI from users who have never made use of it and would only be confused by seeing references to it in settings. (0 = false, 1 = true)"
 },
 {
@@ -2266,6 +2709,20 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether any package can be on external storage. When this is true, any package, regardless of manifest values, is a candidate for installing or moving onto external storage. (0 = false, 1 = true)"
 },
 {
@@ -2284,6 +2741,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Describes whether AM's AppProfiler should collect PSS even if RSS is the default. This can be set by a user in developer settings. Default: 0"
 },
 {
@@ -2301,6 +2762,20 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether any activity can be resized. When this is true, any activity, regardless of manifest values, can be resized for multi-window. (0 = false, 1 = true)"
 },
 {
@@ -2311,6 +2786,20 @@
 "removedAfter":33,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Feature flag to enable or disable the Forced App Standby feature. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -2320,6 +2809,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not to enable Forced App Standby on small battery devices. Type: int (0 for false, 1 for true) Default: 0"
 },
 {
@@ -2329,6 +2832,20 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Feature flag to enable or disable the foreground service starts logging feature. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -2356,6 +2873,20 @@
 "since":29,
 "removedAfter":30,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Default"
+],
+[
+"1",
+"All apps use game driver"
+]
+],
+"src":"description"
+},
 "desc":"Game Driver global preference for all Apps. 0 = Default 1 = All Apps use Game Driver 2 = All Apps use system graphics driver"
 },
 {
@@ -2535,6 +3066,20 @@
 "since":21,
 "removedAfter":23,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether it should be possible to create a guest user on the device. Type: int (0 for disabled, 1 for enabled)"
 },
 {
@@ -2555,6 +3100,20 @@
 "removedAfter":32,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether TV will also turn off other CEC devices when it goes to standby mode. (0 = false, 1 = true)"
 },
 {
@@ -2565,6 +3124,20 @@
 "removedAfter":32,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether TV will automatically turn on upon reception of the CEC command <Text View On> or <Image View On>. (0 = false, 1 = true)"
 },
 {
@@ -2575,6 +3148,20 @@
 "removedAfter":32,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether HDMI control shall be enabled. If disabled, no CEC/MHL command will be sent or processed. (0 = false, 1 = true)"
 },
 {
@@ -2594,6 +3181,20 @@
 "removedAfter":32,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Controls whether volume control commands via HDMI CEC are enabled. (0 = false, 1 = true). Effects on different device types: HDMI CEC device type 0: disabled 1: enabled TV (type: 0) Per CEC specification. TV changes system volume. TV no longer reacts to incoming volume changes via . TV no longer handles . Playback device (type: 4) Device sends volume commands to TV/Audio system via Device does not send volume commands via . Audio device (type: 5) Full \"System Audio Control\" capabilities. Audio device no longer reacts to incoming volume commands. Audio device no longer reports volume changes via . Due to the resulting behavior, usage on TV and Audio devices is discouraged."
 },
 {
@@ -2871,6 +3472,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Flag to keep background restricted profiles running after exiting. If disabled, the restricted profile can be put into stopped state as soon as the user leaves it. Type: int (0 for false, 1 for true) Overridden by the system based on device information. If null, the value specified by config_keepRestrictedProfilesInBackground is used."
 },
 {
@@ -2898,6 +3513,12 @@
 "since":31,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":2,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_keyChordPowerVolumeUp. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -2934,6 +3555,20 @@
 "since":23,
 "removedAfter":23,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether to use the DHCP client from Lollipop and earlier instead of the newer Android DHCP client. (0 = false, 1 = true)"
 },
 {
@@ -3095,6 +3730,10 @@
 "const":"LOW_POWER_MODE_REMINDER_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether low power mode reminder is enabled. If this value is 0, the device will not receive low power notification."
 },
 {
@@ -3120,6 +3759,20 @@
 "const":"LOW_POWER_STANDBY_ENABLED",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Setting indicating whether Low Power Standby is enabled, if supported. Values are: 0: disabled 1: enabled"
 },
 {
@@ -3138,6 +3791,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether sticky battery saver should be deactivated once the battery level has reached the threshold specified by #LOW_POWER_MODE_STICKY_AUTO_DISABLE_LEVEL."
 },
 {
@@ -3147,6 +3804,12 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":100,
+"src":"validator"
+},
 "desc":"When a device is unplugged from a changer (or is rebooted), do not re-activate battery saver even if #LOW_POWER_MODE_STICKY is 1, if the battery level is equal to or above this threshold."
 },
 {
@@ -3156,6 +3819,12 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":100,
+"src":"validator"
+},
 "desc":"Battery level [1-100] at which low power mode automatically turns on. If 0, it will not automatically turn on. For Q and newer, it will only automatically turn on if the value is greater than 0 and the #AUTOMATIC_POWER_SAVE_MODE setting is also set to android.os.PowerManager.AutoPowerSaveMode#POWER_SAVE_MODE_TRIGGER_PERCENTAGE."
 },
 {
@@ -3165,6 +3834,12 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":100,
+"src":"validator"
+},
 "desc":"The max value for #LOW_POWER_MODE_TRIGGER_LEVEL. If this setting is not set or the value is 0, the default max will be used."
 },
 {
@@ -3174,6 +3849,20 @@
 "since":22,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether user can enable/disable LTE as a preferred network. A carrier might control this via gservices, OMA-DM, carrier app, etc. Type: int (0 for false, 1 for true)"
 },
 {
@@ -3236,6 +3925,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether TV will switch to MHL port when a mobile device is plugged in. (0 = false, 1 = true)"
 },
 {
@@ -3245,6 +3948,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether TV will charge the mobile device connected at MHL port. (0 = false, 1 = true)"
 },
 {
@@ -3272,6 +3989,20 @@
 "since":23,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether the mobile data connection should remain active even when higher priority networks like WiFi are active, to help make network switching faster. See ConnectivityService for more info. (0 = disabled, 1 = enabled)"
 },
 {
@@ -3298,6 +4029,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether corresponding logical modem is enabled for a physical slot. The value 1 - enable, 0 - disable"
 },
 {
@@ -3325,6 +4070,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Used to provide option to user to select subscription during send SMS. The value 1 - enable, 0 - disable"
 },
 {
@@ -3343,6 +4102,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable prompt"
+]
+],
+"src":"description"
+},
 "desc":"Used to provide option to user to select subscription during dial. The supported values are 0 = disable or 1 = enable prompt."
 },
 {
@@ -3352,6 +4125,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not Alarm stream should always be muted with Ringer."
 },
 {
@@ -3360,6 +4137,10 @@
 "const":"MUTE_ALARM_STREAM_WITH_RINGER_MODE_USER_PREFERENCE",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"The user's choice for whether or not Alarm stream should always be muted with Ringer. Note that this is different from #MUTE_ALARM_STREAM_WITH_RINGER_MODE, which controls the real state of whether or not the Alarm stream and Ringer association occurs. The two Settings are not necessarily equal, if the final decision for the association depends on factors beyond the user's preference."
 },
 {
@@ -3620,6 +4401,24 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"To be removed.",
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+"Forced off"
+],
+[
+"0",
+"Disabled"
+],
+[
+"1",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Value to specify if network recommendations from com.android.server.NetworkScoreService are enabled. Type: int Valid values: -1 = Forced off 0 = Disabled 1 = Enabled Most readers of this setting should simply check if value == 1 to determine the enabled state."
 },
 {
@@ -3649,6 +4448,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether the NetworkScoringService has been first initialized. Type: int (0 for false, 1 for true)"
 },
 {
@@ -3660,6 +4473,20 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"NetworkScoreManager is deprecated.",
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Value to specify whether network quality scores and badging should be shown in the UI. Type: int (0 for false, 1 for true)"
 },
 {
@@ -3687,6 +4514,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not Network Watchlist feature is enabled. Type: int (0 for false, 1 for true) Default: 0"
 },
 {
@@ -3705,6 +4546,20 @@
 "since":23,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Whether to enable new contacts aggregator or not. The value 1 - enable, 0 - disable"
 },
 {
@@ -3722,6 +4577,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Unavailable"
+],
+[
+"1",
+"Available"
+]
+],
+"src":"description"
+},
 "desc":"Whether night display forced auto mode is available. 0 = unavailable, 1 = available."
 },
 {
@@ -3767,6 +4636,10 @@
 "const":"NOTIFICATION_FEEDBACK_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When enabled, notifications the notification assistant service has modified will show an indicator. When tapped, this indicator will describe the adjustment made and solicit feedback. This flag will also add a \"automatic\" option to the long press menu. The value 1 - enable, 0 - disable"
 },
 {
@@ -3821,6 +4694,20 @@
 "const":"ONE_HANDED_KEYGUARD_SIDE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Left"
+],
+[
+"1",
+"Right"
+]
+],
+"src":"validator"
+},
 "desc":"In one handed mode, which side the keyguard should be on. Allowable values are one of the ONE_HANDED_KEYGUARD_SIDE_* constants."
 },
 {
@@ -3947,6 +4834,20 @@
 "const":"PEOPLE_SPACE_CONVERSATION_TYPE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"1",
+"Priority conversations only"
+],
+[
+"2",
+"All conversations"
+]
+],
+"src":"description"
+},
 "desc":"Which types of conversation(s) to show in People Space. Values are: 0: Single user-selected conversation (default) 1: Priority conversations only 2: All conversations"
 },
 {
@@ -3964,6 +4865,12 @@
 "const":"POWER_BUTTON_DOUBLE_PRESS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":3,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_doublePressOnPowerBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -3973,6 +4880,12 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":5,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_longPressOnPowerBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -3990,6 +4903,12 @@
 "const":"POWER_BUTTON_SHORT_PRESS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":8,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_shortPressOnPowerBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -4007,6 +4926,12 @@
 "const":"POWER_BUTTON_TRIPLE_PRESS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":3,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_triplePressOnPowerBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -4016,6 +4941,12 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_veryLongPressOnPowerBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -4034,6 +4965,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to play a sound for low-battery alerts."
 },
 {
@@ -4052,6 +4987,20 @@
 "since":28,
 "removedAfter":28,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"If true , enables out-of-the-box execution for priv apps. Default: false Values: 0 = false, 1 = true"
 },
 {
@@ -4144,6 +5093,10 @@
 "const":"RECEIVE_EXPLICIT_USER_INTERACTION_AUDIO_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Record audio from near-field microphone (ie. TV remote) Allows audio recording regardless of sensor privacy state, as it is an intentional user interaction: hold-to-talk Type: int (0 to disable, 1 to enable)"
 },
 {
@@ -4171,6 +5124,10 @@
 "const":"REMOVE_GUEST_ON_EXIT",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether guest user should be removed on exit from guest mode. Type: int"
 },
 {
@@ -4180,6 +5137,20 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"If true, shadows drawn around the window will be rendered by the system compositor. If false, shadows will be drawn by the client by setting an elevation on the root view and the contents will be inset by the surface insets. (0 = false, 1 = true)"
 },
 {
@@ -4188,6 +5159,20 @@
 "const":"REPAIR_MODE_ACTIVE",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether repair mode is active on the device. Set to 1 for true and 0 for false."
 },
 {
@@ -4198,6 +5183,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"On devices that use full-disk encryption, indicates whether the primary user's lockscreen credential is required to decrypt the device on boot. This setting does not do anything on devices that use file-based encryption. With file-based encryption, the device boots without a credential being needed, but the lockscreen credential is required to unlock credential-encrypted storage. All devices that launched with Android 10 or higher use file-based encryption. Type: int (0 for false, 1 for true)"
 },
 {
@@ -4206,6 +5195,10 @@
 "const":"RESTRICTED_NETWORKING_MODE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Used to enable / disable the Restricted Networking Mode in which network access is restricted to apps holding the CONNECTIVITY_USE_RESTRICTED_NETWORKS permission. Values are: 0: disabled 1: enabled"
 },
 {
@@ -4223,6 +5216,24 @@
 "const":"REVIEW_PERMISSIONS_NOTIFICATION_STATE",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+"Unknown"
+],
+[
+"2",
+"Dismissed"
+],
+[
+"3",
+"Reshown"
+]
+],
+"src":"description"
+},
 "desc":"State of whether review notification permissions notification needs to be shown the user, and whether the user has interacted. Valid values: -1 = UNKNOWN 0 = SHOULD_SHOW 1 = USER_INTERACTED 2 = DISMISSED 3 = RESHOWN"
 },
 {
@@ -4232,6 +5243,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Home networks"
+],
+[
+"2",
+"Roaming on any networks"
+]
+],
+"src":"description"
+},
 "desc":"The CDMA roaming mode 0 = Home Networks, CDMA default 1 = Roaming on Affiliated networks 2 = Roaming on any networks"
 },
 {
@@ -4274,6 +5299,20 @@
 "const":"SECURE_FRP_MODE",
 "since":34,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether the device is under restricted secure FRP mode. Secure FRP mode is enabled when the device is under FRP. On solving of FRP challenge, device is removed from this mode. Type: int (0 for false, 1 for true)"
 },
 {
@@ -4310,6 +5349,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disallow"
+],
+[
+"1",
+"Allow"
+]
+],
+"src":"description"
+},
 "desc":"Flag for allowing ActivityManagerService to send ACTION_APP_ERROR intents on application crashes and ANRs. If this is disabled, the crash/ANR dialog will never display the \"Report\" button. Type: int (0 = disallow, 1 = allow)"
 },
 {
@@ -4424,6 +5477,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not show hidden launcher icon apps feature is enabled. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -4442,6 +5509,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not show new app installed notification is enabled. Type: int (0 for false, 1 for true) Default: 0"
 },
 {
@@ -4450,6 +5531,20 @@
 "const":"SHOW_NEW_NOTIF_DISMISS",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether to show new notification dismissal. Values are: 0: Disabled 1: Enabled"
 },
 {
@@ -4459,6 +5554,20 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"Displays toasts when an app posts a notification that does not specify a valid channel. The value 1 - enable, 0 - disable"
 },
 {
@@ -4645,6 +5754,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"To be removed. Use setAutoShutdownEnabled(boolean) for setting the value and isAutoShutdownEnabled() for query.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether soft AP will shut down after a timeout period when no devices are connected. Type: int (0 for false, 1 for true)"
 },
 {
@@ -4690,6 +5803,12 @@
 "const":"STEM_PRIMARY_BUTTON_DOUBLE_PRESS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":2,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_doublePressOnStemPrimaryBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -4698,6 +5817,12 @@
 "const":"STEM_PRIMARY_BUTTON_LONG_PRESS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_longPressOnStemPrimaryBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -4706,6 +5831,12 @@
 "const":"STEM_PRIMARY_BUTTON_SHORT_PRESS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_shortPressOnStemPrimaryBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -4714,6 +5845,12 @@
 "const":"STEM_PRIMARY_BUTTON_TRIPLE_PRESS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Overrides internal R.integer.config_triplePressOnStemPrimaryBehavior. Allowable values detailed in frameworks/base/core/res/res/values/config.xml. Used by PhoneWindowManager."
 },
 {
@@ -4748,6 +5885,10 @@
 "since":34,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether a stylus has ever been used on the device."
 },
 {
@@ -5025,6 +6166,10 @@
 "const":"TIME_ZONE_NOTIFICATIONS",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Value to specify if the device should send notifications when #AUTO_TIME_ZONE is on and the device's time zone changes. 1=yes, 0=no."
 },
 {
@@ -5069,6 +6214,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether of not to send keycode sleep for ungaze when Home is the foreground activity on watch type devices. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -5194,6 +6353,10 @@
 "const":"USB_MASS_STORAGE_ENABLED",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"USB Mass Storage Enabled"
 },
 {
@@ -5204,6 +6367,20 @@
 "removedAfter":32,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"If true, submit buffers using blast in SurfaceView. (0 = false, 1 = true)"
 },
 {
@@ -5214,6 +6391,20 @@
 "removedAfter":34,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"If true, submit buffers using blast in ViewRootImpl. (0 = false, 1 = true)"
 },
 {
@@ -5242,6 +6433,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not to enable the User Absent, Radios Off feature on small battery devices. Type: int (0 for false, 1 for true) Default: 0"
 },
 {
@@ -5251,6 +6456,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not to enable the User Absent, Touch Off feature on small battery devices. Type: int (0 for false, 1 for true) Default: 0"
 },
 {
@@ -5296,6 +6515,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not switching/creating users is enabled by user."
 },
 {
@@ -5375,6 +6598,20 @@
 "since":22,
 "removedAfter":27,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether the Volte is enabled Type: int (0 for false, 1 for true)"
 },
 {
@@ -5384,6 +6621,20 @@
 "since":24,
 "removedAfter":27,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether VT (Video Telephony over IMS) is enabled Type: int (0 for false, 1 for true)"
 },
 {
@@ -5419,6 +6670,20 @@
 "since":24,
 "removedAfter":30,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not the WebView fallback mechanism should be enabled. 0=disabled, 1=enabled."
 },
 {
@@ -5447,6 +6712,20 @@
 "since":23,
 "removedAfter":27,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether WFC is enabled Type: int (0 for false, 1 for true)"
 },
 {
@@ -5456,6 +6735,24 @@
 "since":23,
 "removedAfter":27,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Wi-fi only"
+],
+[
+"1",
+"Cellular preferred"
+],
+[
+"2",
+"Wi-fi preferred"
+]
+],
+"src":"description"
+},
 "desc":"WFC mode on home/non-roaming network. Type: int - 2=Wi-Fi preferred, 1=Cellular preferred, 0=Wi-Fi only"
 },
 {
@@ -5465,6 +6762,20 @@
 "since":23,
 "removedAfter":27,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether WFC roaming is enabled Type: int (0 for false, 1 for true)"
 },
 {
@@ -5491,6 +6802,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether the wifi data connection should remain active even when higher priority networks like Ethernet are active, to keep both networks. In the case where higher priority networks are connected, wifi will be unused unless an application explicitly requests to use it. See ConnectivityService for more info. (0 = disabled, 1 = enabled)"
 },
 {
@@ -5574,6 +6899,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether Wifi display certification mode is enabled/disabled 0=disabled. 1=enabled."
 },
 {
@@ -5583,6 +6922,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether Wifi display is enabled/disabled 0=disabled. 1=enabled."
 },
 {
@@ -5681,6 +7034,20 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Value to specify if wifi settings migration is complete or not. Note: This should only be used from within android.net.wifi.WifiMigration class. Type: int (0 for false, 1 for true)"
 },
 {
@@ -5708,6 +7075,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"This feature is no longer controlled by this setting in android.os.Build.VERSION_CODES#O.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to notify the user of open networks. If not connected and the scan results have an open network, we will put this notification up. If we attempt to connect to a network or the open network(s) disappear, we remove the notification. When we show the notification, we will not show it again for android.provider.Settings.Secure#WIFI_NETWORKS_AVAILABLE_REPEAT_DELAY time."
 },
 {
@@ -5745,6 +7116,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not to turn on Wifi when proxy is disconnected. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -5767,6 +7152,20 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"To be removed.",
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicate whether factory reset request is pending. Type: int (0 for false, 1 for true)"
 },
 {
@@ -5861,6 +7260,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use WifiManager#setScanThrottleEnabled(boolean) for setting the value and WifiManager#isScanThrottleEnabled() for query.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether wifi scan throttle is enabled or not. Type: int (0 for false, 1 for true)"
 },
 {
@@ -5882,6 +7285,24 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"This is no longer used or set by the platform.",
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Default"
+],
+[
+"1",
+"Never while plugged"
+],
+[
+"2",
+"Never"
+]
+],
+"src":"constants"
+},
 "desc":"The policy for deciding when Wi-Fi should go to sleep (which will in turn switch to using the mobile data as an Internet connection). Set to one of #WIFI_SLEEP_POLICY_DEFAULT, #WIFI_SLEEP_POLICY_NEVER_WHILE_PLUGGED, or #WIFI_SLEEP_POLICY_NEVER."
 },
 {
@@ -5920,6 +7341,20 @@
 "since":26,
 "removedAfter":27,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Value to specify if Wi-Fi Wakeup is available. Wi-Fi Wakeup will only operate if it's available and #WIFI_WAKEUP_ENABLED is true. Type: int (0 for false, 1 for true)"
 },
 {
@@ -5932,6 +7367,10 @@
 "deprecated":true,
 "systemApi":true,
 "deprecatedNote":"Use WifiManager#setAutoWakeupEnabled(boolean) for setting the value and WifiManager#isAutoWakeupEnabled() for query.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Value to specify if Wi-Fi Wakeup feature is enabled. Type: int (0 for false, 1 for true)"
 },
 {
@@ -6006,7 +7445,21 @@
 "since":28,
 "hidden":true,
 "deprecated":true,
-"deprecatedNote":"Use android.provider.Settings.Secure#ZEN_DURATION instead"
+"deprecatedNote":"Use android.provider.Settings.Secure#ZEN_DURATION instead",
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+"Prompt"
+],
+[
+"0",
+"Forever"
+]
+],
+"src":"constants"
+}
 },
 {
 "ns":"global",
@@ -6015,6 +7468,28 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Off"
+],
+[
+"1",
+"Important interruptions"
+],
+[
+"2",
+"No interruptions"
+],
+[
+"3",
+"Alarms"
+]
+],
+"src":"constants"
+},
 "desc":"Defines global zen mode. ZEN_MODE_OFF, ZEN_MODE_IMPORTANT_INTERRUPTIONS, or ZEN_MODE_NO_INTERRUPTIONS."
 },
 {
@@ -6063,6 +7538,10 @@
 "const":"AAPM_USB_DATA_PROTECTION",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Integer property which determines whether advanced protection USB data protection feature is on or not."
 },
 {
@@ -6071,6 +7550,20 @@
 "const":"ACCESSIBILITY_ALLOW_DIAGONAL_SCROLLING",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Off"
+],
+[
+"1",
+"On"
+]
+],
+"src":"description"
+},
 "desc":"Accessibility Window Magnification Allow diagonal scrolling value. The value is boolean. 1 : on, 0 : off"
 },
 {
@@ -6097,6 +7590,10 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether automatic click when the mouse pointer stops moving is enabled."
 },
 {
@@ -6105,6 +7602,10 @@
 "const":"ACCESSIBILITY_AUTOCLICK_IGNORE_MINOR_CURSOR_MOVEMENT",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether minor cursor movement will be ignored when #ACCESSIBILITY_AUTOCLICK_ENABLED is set."
 },
 {
@@ -6121,6 +7622,10 @@
 "const":"ACCESSIBILITY_AUTOCLICK_REVERT_TO_LEFT_CLICK",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether autoclick type reverts to left click after performing an action when #ACCESSIBILITY_AUTOCLICK_ENABLED is set."
 },
 {
@@ -6138,6 +7643,24 @@
 "const":"ACCESSIBILITY_BUTTON_MODE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Navigation bar"
+],
+[
+"1",
+"Floating menu"
+],
+[
+"2",
+"Gesture"
+]
+],
+"src":"validator"
+},
 "desc":"Controls the accessibility button mode. System will force-set the value to #ACCESSIBILITY_BUTTON_MODE_GESTURE if #NAVIGATION_MODE is button; force-set the value to ACCESSIBILITY_BUTTON_MODE_NAVIGATION_BAR if #NAVIGATION_MODE is gestural; otherwise, remain the option. 0 = button in navigation bar 1 = button floating on the display 2 = button using gesture to trigger"
 },
 {
@@ -6183,6 +7706,24 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+null
+],
+[
+"1",
+null
+],
+[
+"2",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Integer property that specifes the edge type for captions, one of: android.view.accessibility.CaptioningManager.CaptionStyle#EDGE_TYPE_NONE android.view.accessibility.CaptioningManager.CaptionStyle#EDGE_TYPE_OUTLINE android.view.accessibility.CaptioningManager.CaptionStyle#EDGE_TYPE_DROP_SHADOW"
 },
 {
@@ -6192,6 +7733,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether timed text (captions) should be displayed in video content. Text display properties are controlled by the following settings: #ACCESSIBILITY_CAPTIONING_LOCALE #ACCESSIBILITY_CAPTIONING_BACKGROUND_COLOR #ACCESSIBILITY_CAPTIONING_FOREGROUND_COLOR #ACCESSIBILITY_CAPTIONING_EDGE_COLOR #ACCESSIBILITY_CAPTIONING_EDGE_TYPE #ACCESSIBILITY_CAPTIONING_TYPEFACE #ACCESSIBILITY_CAPTIONING_FONT_SCALE"
 },
 {
@@ -6201,6 +7746,12 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"min":0.25,
+"max":2.0,
+"src":"validator"
+},
 "desc":"Floating point property that specifies font scaling for captions."
 },
 {
@@ -6228,6 +7779,36 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+null
+],
+[
+"0",
+null
+],
+[
+"1",
+null
+],
+[
+"2",
+null
+],
+[
+"3",
+null
+],
+[
+"4",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Integer property that specifies the preset style for captions, one of: android.view.accessibility.CaptioningManager.CaptionStyle#PRESET_CUSTOM a valid index of android.view.accessibility.CaptioningManager.CaptionStyle#PRESETS"
 },
 {
@@ -6237,6 +7818,28 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"DEFAULT",
+null
+],
+[
+"MONOSPACE",
+null
+],
+[
+"SANS_SERIF",
+null
+],
+[
+"SERIF",
+null
+]
+],
+"src":"validator"
+},
 "desc":"String property that specifies the typeface for captions, one of: DEFAULT MONOSPACE SANS_SERIF SERIF"
 },
 {
@@ -6264,6 +7867,32 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+"Accessibilitymanager"
+],
+[
+"0",
+null
+],
+[
+"11",
+"Accessibilitymanager"
+],
+[
+"12",
+null
+],
+[
+"13",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Integer property that specifies the type of color space adjustment to perform. Valid values are defined in AccessibilityManager and Settings arrays.xml: - AccessibilityManager.DALTONIZER_DISABLED = -1 - AccessibilityManager.DALTONIZER_SIMULATE_MONOCHROMACY = 0 - @string/daltonizer_mode_protanomaly = 11 - AccessibilityManager.DALTONIZER_CORRECT_DEUTERANOMALY and @string/daltonizer_mode_deuteranomaly = 12 - @string/daltonizer_mode_tritanomaly = 13"
 },
 {
@@ -6273,6 +7902,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether display color space adjustment is enabled."
 },
 {
@@ -6281,6 +7914,12 @@
 "const":"ACCESSIBILITY_DISPLAY_DALTONIZER_SATURATION_LEVEL",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":10,
+"src":"validator"
+},
 "desc":"Integer property that determines the saturation level of color correction. Default value is defined in Settings config.xml. [0-10] inclusive where 0 would look as if color space adustment is not applied at all."
 },
 {
@@ -6289,6 +7928,10 @@
 "const":"ACCESSIBILITY_DISPLAY_INVERSION_ENABLED",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether display color inversion is enabled."
 },
 {
@@ -6307,6 +7950,10 @@
 "const":"ACCESSIBILITY_DISPLAY_MAGNIFICATION_EDGE_HAPTIC_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the feature that the device will fire a haptic when users scroll and hit the edge of the screen is enabled."
 },
 {
@@ -6316,6 +7963,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether the display magnification is enabled via a system-wide triple tap gesture. Display magnifications allows the user to zoom in the display content and is targeted to low vision users. The current magnification scale is controlled by #ACCESSIBILITY_DISPLAY_MAGNIFICATION_SCALE."
 },
 {
@@ -6328,6 +7979,10 @@
 "deprecated":true,
 "systemApi":true,
 "deprecatedNote":"Use #ACCESSIBILITY_BUTTON_TARGETS instead. #ACCESSIBILITY_BUTTON_TARGETS holds the magnification system class name when navigation bar magnification is enabled.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether the display magnification is enabled via a shortcut affordance within the system's navigation area. Display magnifications allows the user to zoom in the display content and is targeted to low vision users. The current magnification scale is controlled by #ACCESSIBILITY_DISPLAY_MAGNIFICATION_SCALE."
 },
 {
@@ -6337,6 +7992,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"src":"validator"
+},
 "desc":"Setting that specifies what the display magnification scale is. Display magnifications allows the user to zoom in the display content and is targeted to low vision users. Whether a display magnification is performed is controlled by #ACCESSIBILITY_DISPLAY_MAGNIFICATION_ENABLED and #ACCESSIBILITY_DISPLAY_MAGNIFICATION_NAVBAR_ENABLED"
 },
 {
@@ -6345,6 +8004,10 @@
 "const":"ACCESSIBILITY_ENABLED",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If accessibility is enabled."
 },
 {
@@ -6353,6 +8016,10 @@
 "const":"ACCESSIBILITY_FLOATING_MENU_FADE_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the fade effect for the accessibility floating menu is enabled."
 },
 {
@@ -6361,6 +8028,10 @@
 "const":"ACCESSIBILITY_FLOATING_MENU_ICON_TYPE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"The icon type of the accessibility floating menu. 0 = full circle type 1 = half circle type"
 },
 {
@@ -6369,6 +8040,20 @@
 "const":"ACCESSIBILITY_FLOATING_MENU_MIGRATION_TOOLTIP_PROMPT",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Prompts the user to the Accessibility button is replaced with the floating menu. 0 = disabled 1 = enabled"
 },
 {
@@ -6377,6 +8062,12 @@
 "const":"ACCESSIBILITY_FLOATING_MENU_OPACITY",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"float",
+"min":0.0,
+"max":1.0,
+"src":"validator"
+},
 "desc":"The opacity value for the accessibility floating menu fade out effect, from 0.0 (transparent) to 1.0 (opaque)."
 },
 {
@@ -6385,6 +8076,10 @@
 "const":"ACCESSIBILITY_FLOATING_MENU_SIZE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"The size of the accessibility floating menu. 0 = small size 1 = large size"
 },
 {
@@ -6394,6 +8089,10 @@
 "since":34,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Flag that specifies whether font size has been changed. The flag will be set when users change the scaled value of font size for the first time."
 },
 {
@@ -6403,6 +8102,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"For the force dark theme feature which inverts any apps that don't already support dark theme. If true, it will automatically invert any app that is mainly light. This is related to the force dark override setting, however it will always force the apps colors and will ignore any developer hints or opt-out APIs."
 },
 {
@@ -6420,6 +8123,24 @@
 "const":"ACCESSIBILITY_HCT_RECT_PROMPT_STATUS",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+null
+],
+[
+"1",
+null
+],
+[
+"2",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Setting that specifies the status of the High Contrast Text rectangle refresh's one-time prompt. 0 = UNKNOWN 1 = PROMPT_SHOWN 2 = PROMPT_UNNECESSARY"
 },
 {
@@ -6446,6 +8167,10 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not larger size icons are used for the pointer of mouse/trackpad for accessibility. (0 = false, 1 = true)"
 },
 {
@@ -6454,6 +8179,10 @@
 "const":"ACCESSIBILITY_MAGNIFICATION_ALWAYS_ON_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the magnification always on feature is enabled. If true, the magnifier will not deactivate on Activity transitions; it will only zoom out to 100%."
 },
 {
@@ -6463,6 +8192,10 @@
 "since":31,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"src":"validator"
+},
 "desc":"Controls magnification capability. Accessibility magnification is capable of at least one of the magnification modes."
 },
 {
@@ -6471,6 +8204,24 @@
 "const":"ACCESSIBILITY_MAGNIFICATION_CURSOR_FOLLOWING_MODE",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Continuous"
+],
+[
+"1",
+"Center"
+],
+[
+"2",
+"Edge"
+]
+],
+"src":"validator"
+},
 "desc":"Controls how the magnification follows the cursor."
 },
 {
@@ -6479,6 +8230,10 @@
 "const":"ACCESSIBILITY_MAGNIFICATION_FOLLOW_TYPING_ENABLED",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the following typing focus feature for magnification is enabled."
 },
 {
@@ -6487,6 +8242,10 @@
 "const":"ACCESSIBILITY_MAGNIFICATION_JOYSTICK_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the magnification joystick controller feature is enabled."
 },
 {
@@ -6496,6 +8255,20 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"1",
+"Fullscreen"
+],
+[
+"2",
+"Window"
+]
+],
+"src":"validator"
+},
 "desc":"Controls magnification mode when magnification is enabled via a system-wide triple tap gesture or the accessibility shortcut."
 },
 {
@@ -6504,6 +8277,10 @@
 "const":"ACCESSIBILITY_MAGNIFICATION_TWO_FINGER_TRIPLE_TAP_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether the display magnification is enabled via a system-wide two fingers triple tap gesture."
 },
 {
@@ -6513,6 +8290,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable mouse keys for Physical Keyboard accessibility. If set to true, key presses (of the mouse keys) on physical keyboard will control mouse pointer on the display."
 },
 {
@@ -6530,6 +8311,10 @@
 "const":"ACCESSIBILITY_PINCH_TO_ZOOM_ANYWHERE_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"For pinch to zoom anywhere feature. If true, you should be able to pinch to magnify the window anywhere."
 },
 {
@@ -6565,6 +8350,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting specifying if the accessibility shortcut dialog has been shown to this user."
 },
 {
@@ -6583,6 +8372,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting specifying if the accessibility shortcut is enabled."
 },
 {
@@ -6608,6 +8401,10 @@
 "const":"ACCESSIBILITY_SINGLE_FINGER_PANNING_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"For magnification feature where panning can be controlled with a single finger. If true, you can pan using a single finger gesture."
 },
 {
@@ -6635,6 +8432,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable sticky keys for Physical Keyboard accessibility. This is a boolean value that determines if Sticky keys feature is enabled."
 },
 {
@@ -6652,6 +8453,10 @@
 "const":"ACTIVE_UNLOCK_ON_BIOMETRIC_FAIL",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not active unlock triggers on biometric failure."
 },
 {
@@ -6676,6 +8481,10 @@
 "const":"ACTIVE_UNLOCK_ON_UNLOCK_INTENT",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not active unlock triggers on unlock intent."
 },
 {
@@ -6684,6 +8493,10 @@
 "const":"ACTIVE_UNLOCK_ON_UNLOCK_INTENT_LEGACY",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not active unlock triggers on legacy unlock intents."
 },
 {
@@ -6692,6 +8505,28 @@
 "const":"ACTIVE_UNLOCK_ON_UNLOCK_INTENT_WHEN_BIOMETRIC_ENROLLED",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"None"
+],
+[
+"1",
+"Any face"
+],
+[
+"2",
+"Any fingerprint"
+],
+[
+"3",
+"Under display fingerprint"
+]
+],
+"src":"description"
+},
 "desc":"If active unlock triggers on biometric failures, then also request active unlock on unlock intent when each setting (BiometricType) is the only biometric type enrolled. Biometric types should be separated by a pipe. For example: \"0|3\" or \"0\". If this setting should be disabled, then this should be set to an empty string. A null value will use the system default value (0 / None). 0 = None, 1 = Any face, 2 = Any fingerprint, 3 = Under display fingerprint"
 },
 {
@@ -6700,6 +8535,10 @@
 "const":"ACTIVE_UNLOCK_ON_WAKE",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not active unlock triggers on wake."
 },
 {
@@ -6724,6 +8563,10 @@
 "const":"ADAPTIVE_CHARGING_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not adaptive charging feature is enabled by user. Type: int (0 for false, 1 for true) Default: 1"
 },
 {
@@ -6732,6 +8575,10 @@
 "const":"ADAPTIVE_CONNECTIVITY_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the Adaptive connectivity option is enabled."
 },
 {
@@ -6740,6 +8587,10 @@
 "const":"ADAPTIVE_CONNECTIVITY_MOBILE_NETWORK_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the Adaptive 5G PM switch is enabled."
 },
 {
@@ -6748,6 +8599,10 @@
 "const":"ADAPTIVE_CONNECTIVITY_WIFI_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the Adaptive wifi scorer switch is enabled."
 },
 {
@@ -6757,6 +8612,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Control whether to enable adaptive sleep mode."
 },
 {
@@ -6765,6 +8624,10 @@
 "const":"ADVANCED_PROTECTION_MODE",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Integer property which determines whether advanced protection is on or not."
 },
 {
@@ -6866,6 +8729,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the assist gesture should be enabled."
 },
 {
@@ -6885,6 +8752,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether the Assist Gesture Deferred Setup has been completed. Type: int (0 for false, 1 for true)"
 },
 {
@@ -6894,6 +8765,10 @@
 "since":27,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the assist gesture should silence alerts."
 },
 {
@@ -6903,6 +8778,10 @@
 "since":27,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the assist gesture should wake the phone."
 },
 {
@@ -6911,6 +8790,10 @@
 "const":"ASSIST_LONG_PRESS_HOME_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the assistant can be triggered by long-pressing the home button"
 },
 {
@@ -6937,6 +8820,10 @@
 "const":"ASSIST_TOUCH_GESTURE_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the assistant can be triggered by a touch gesture."
 },
 {
@@ -7113,6 +9000,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether aware is enabled."
 },
 {
@@ -7122,6 +9013,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether aware_lock is enabled."
 },
 {
@@ -7149,6 +9044,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"src":"validator"
+},
 "desc":"Scale factor for the back gesture inset size on the left side of the screen."
 },
 {
@@ -7158,6 +9057,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"src":"validator"
+},
 "desc":"Scale factor for the back gesture inset size on the right side of the screen."
 },
 {
@@ -7177,6 +9080,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Controls whether application data is automatically restored from backup at install time. Type: int ( 0 = disabled, 1 = enabled )"
 },
 {
@@ -7186,6 +9103,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Controls whether settings backup is enabled. Type: int ( 0 = disabled, 1 = enabled )"
 },
 {
@@ -7213,6 +9144,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Unprovisioned"
+],
+[
+"1",
+"Fully provisioned"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether settings backup has been fully provisioned. Type: int ( 0 = unprovisioned, 1 = fully provisioned )"
 },
 {
@@ -7355,6 +9300,10 @@
 "const":"BLUETOOTH_LE_BROADCAST_IMPROVE_COMPATIBILITY",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"This is used by LocalBluetoothLeBroadcast to downgrade the broadcast quality to improve compatibility. 0 = false 1 = true"
 },
 {
@@ -7408,6 +9357,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to indicate that content filters should be enabled on web browsers. 0 = Allow all sites 1 = Try to block explicit sites"
 },
 {
@@ -7417,6 +9370,20 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disable"
+],
+[
+"1",
+"Enable"
+]
+],
+"src":"description"
+},
 "desc":"When enabled conversations marked as favorites will be set to bubble. The value 1 - enable, 0 - disable"
 },
 {
@@ -7426,6 +9393,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When the user has enable the option to have a \"bug report\" command in the power menu."
 },
 {
@@ -7443,6 +9414,10 @@
 "const":"CAMERA_AUTOROTATE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting key to indicate whether camera-based autorotate is enabled."
 },
 {
@@ -7452,6 +9427,10 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the camera launch gesture to double tap the power button when the screen is off should be disabled."
 },
 {
@@ -7461,6 +9440,10 @@
 "since":25,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the camera double twist gesture to flip between front and back mode should be enabled."
 },
 {
@@ -7470,6 +9453,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable camera extensions software fallback."
 },
 {
@@ -7479,6 +9466,10 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the camera launch gesture should be disabled."
 },
 {
@@ -7505,6 +9496,12 @@
 "const":"CHARGE_OPTIMIZATION_MODE",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":10,
+"src":"validator"
+},
 "desc":"Integer property that determines which charging optimization mode is applied. [0-10] inclusive representing different modes, where 0 is the default indicating no optimization mode is applied."
 },
 {
@@ -7514,6 +9511,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to play a sound for charging events."
 },
 {
@@ -7523,6 +9524,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to vibrate for charging events."
 },
 {
@@ -7531,6 +9536,10 @@
 "const":"CLIPBOARD_SHOW_ACCESS_NOTIFICATIONS",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to show clipboard access notifications."
 },
 {
@@ -7557,6 +9566,10 @@
 "const":"HBM_SETTING_KEY",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls the 'Sunlight boost' toggle in wearable devices (high brightness mode). Valid values for this key are: '0' (disabled) or '1' (enabled)."
 },
 {
@@ -7598,6 +9611,10 @@
 "const":"CONTEXTUAL_SCREEN_TIMEOUT_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether contextual screen timeout is enabled."
 },
 {
@@ -7615,6 +9632,12 @@
 "const":"CONTRAST_LEVEL",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"float",
+"min":-1,
+"max":1,
+"src":"validator"
+},
 "desc":"The color contrast, float in [-1, 1], 1 being the highest contrast."
 },
 {
@@ -7626,6 +9649,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Controls are migrated to Quick Settings, rendering this unnecessary and will be removed in a future release.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether this user has enabled Quick controls. 0 indicates disabled and 1 indicates enabled. A non existent value should be treated as enabled."
 },
 {
@@ -7676,6 +9703,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Boolean indicating if the dark mode dialog shown on first toggle has been seen."
 },
 {
@@ -7752,6 +9783,24 @@
 "const":"DEVICE_STATE_ROTATION_LOCK",
 "since":32,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Ignored"
+],
+[
+"1",
+"Locked"
+],
+[
+"2",
+"Unlocked"
+]
+],
+"src":"constants"
+},
 "desc":"Rotation lock setting keyed on device state. This holds a serialized map using int keys that represent postures in DeviceStateRotationLockKey and value of DeviceStateRotationLockSetting representing the rotation lock setting for that posture. Serialized as key0:value0:key1:value1:...:keyN:valueN. Example: \"0:1:1:2:2:1\" This example represents a map of: DEVICE_STATE_ROTATION_KEY_FOLDED -> DEVICE_STATE_ROTATION_LOCK_LOCKED DEVICE_STATE_ROTATION_KEY_HALF_FOLDED -> DEVICE_STATE_ROTATION_LOCK_UNLOCKED DEVICE_STATE_ROTATION_KEY_UNFOLDED -> DEVICE_STATE_ROTATION_LOCK_IGNORED"
 },
 {
@@ -7769,6 +9818,10 @@
 "const":"DISABLE_ADAPTIVE_AUTH_LIMIT_LOCK",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls if the adaptive authentication feature should be disabled, which will attempt to lock the device after a number of consecutive authentication attempts fail. This can only be disabled on debuggable builds. Set to 1 to disable or 0 for the normal behavior."
 },
 {
@@ -7813,6 +9866,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Control whether display white balance is currently enabled."
 },
 {
@@ -7821,6 +9878,10 @@
 "const":"DND_CONFIGS_MIGRATED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If 1, DND default allowed packages have been updated"
 },
 {
@@ -7847,6 +9908,20 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Camera launch"
+],
+[
+"1",
+"Wallet launch"
+]
+],
+"src":"validator"
+},
 "desc":"Double tap power button gesture behavior. 0 = Camera launch 1 = Wallet launch"
 },
 {
@@ -7856,6 +9931,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether double tap the power button gesture is enabled."
 },
 {
@@ -7864,6 +9943,10 @@
 "const":"DOUBLE_TAP_TO_SLEEP",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether double tap to sleep is enabled."
 },
 {
@@ -7873,6 +9956,10 @@
 "since":23,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether double tap to wake is enabled."
 },
 {
@@ -7883,6 +9970,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether doze should be always on. Type: int (0 for false, 1 for true)"
 },
 {
@@ -7891,6 +9982,10 @@
 "const":"DOZE_ALWAYS_ON_WALLPAPER_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether ambient wallpaper is visible with AOD. Type: int (0 for false, 1 for true)"
 },
 {
@@ -7900,6 +9995,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the device should doze if configured."
 },
 {
@@ -7909,6 +10008,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the device should pulse on double tap gesture."
 },
 {
@@ -7927,6 +10030,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the device should pulse on pick up gesture."
 },
 {
@@ -7935,6 +10042,10 @@
 "const":"DOZE_QUICK_PICKUP_GESTURE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Gesture that wakes up the display on quick pickup, toggling between Display.STATE_OFF and Display.STATE_DOZE."
 },
 {
@@ -7944,6 +10055,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the device should respond to the SLPI tap gesture."
 },
 {
@@ -7953,6 +10068,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Gesture that wakes up the display, toggling between Display.STATE_OFF and Display.STATE_DOZE."
 },
 {
@@ -7962,6 +10081,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Gesture that wakes up the display, showing some version of the lock screen."
 },
 {
@@ -7970,6 +10093,10 @@
 "const":"DUAL_SHADE",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether dual shade is enabled. This splits notifications and quick settings to have their own independently expandable/collapsible panels, appearing on either side of the large screen (including unfolded device) or sharing a space on a narrow screen (including a folded device). Both panels will now cover the screen only partially (wrapping their content), so a running app or the lockscreen will remain visible in the background. Type: int (0 for false, 1 for true)"
 },
 {
@@ -7978,6 +10105,12 @@
 "const":"EM_VALUE",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Setting that holds EM_VALUE (proprietary)"
 },
 {
@@ -7995,6 +10128,10 @@
 "const":"EMERGENCY_GESTURE_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the emergency gesture should be enabled."
 },
 {
@@ -8003,6 +10140,10 @@
 "const":"EMERGENCY_GESTURE_SOUND_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the emergency gesture sound should be enabled."
 },
 {
@@ -8019,6 +10160,10 @@
 "const":"EMERGENCY_GESTURE_UI_SHOWING",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the emergency gesture UI is currently showing."
 },
 {
@@ -8027,6 +10172,10 @@
 "const":"EMERGENCY_THERMAL_ALERT_DISABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the emergency thermal alert would be disabled (0: default) or not (1)."
 },
 {
@@ -8035,6 +10184,10 @@
 "const":"ENABLED_ACCESSIBILITY_AUDIO_DESCRIPTION_BY_DEFAULT",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether select sound track with audio description by default."
 },
 {
@@ -8043,6 +10196,12 @@
 "const":"ENABLED_ACCESSIBILITY_SERVICES",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"list",
+"item":"component",
+"sep":":",
+"src":"validator"
+},
 "desc":"List of the enabled accessibility providers."
 },
 {
@@ -8070,6 +10229,12 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use NotificationManager#isNotificationAssistantAccessGranted(ComponentName).",
+"ctl":{
+"t":"list",
+"item":"component",
+"sep":":",
+"src":"validator"
+},
 "desc":"Read only list of the service components that the current user has explicitly allowed to see and assist with all of the user's notifications."
 },
 {
@@ -8081,6 +10246,12 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use NotificationManager#isNotificationListenerAccessGranted(ComponentName).",
+"ctl":{
+"t":"list",
+"item":"component",
+"sep":":",
+"src":"validator"
+},
 "desc":"Read only list of the service components that the current user has explicitly allowed to see all of the user's notifications, separated by ':'."
 },
 {
@@ -8092,6 +10263,12 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use NotificationManager#isNotificationPolicyAccessGranted().",
+"ctl":{
+"t":"list",
+"item":"package",
+"sep":":",
+"src":"validator"
+},
 "desc":"Read only list of the packages that the current user has explicitly allowed to manage do not disturb, separated by ':'."
 },
 {
@@ -8119,6 +10296,12 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"list",
+"item":"component",
+"sep":":",
+"src":"validator"
+},
 "desc":"Names of the service components that the current user has explicitly allowed to be a VR mode listener, separated by ':'."
 },
 {
@@ -8128,6 +10311,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the enhanced voice privacy mode is enabled. 0 = normal voice privacy 1 = enhanced voice privacy"
 },
 {
@@ -8155,6 +10342,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not face is allowed for apps (through BiometricPrompt)."
 },
 {
@@ -8164,6 +10355,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not face is allowed on Keyguard."
 },
 {
@@ -8173,6 +10368,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not face unlock always requires user confirmation, meaning android.hardware.biometrics.BiometricPrompt.Builder#setConfirmationRequired(boolean) is always 'true'. This overrides the behavior that apps choose in the setConfirmationRequired API."
 },
 {
@@ -8182,6 +10381,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not face unlock is allowed for apps (through BiometricPrompt)."
 },
 {
@@ -8200,6 +10403,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not face unlock dismisses the keyguard."
 },
 {
@@ -8227,6 +10434,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not face unlock is allowed on Keyguard."
 },
 {
@@ -8236,6 +10447,20 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"No re enrollment"
+],
+[
+"1",
+"Re enrollment is required"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not a user should re enroll their face. Face unlock re enroll. 0 = No re enrollment. 1 = Re enrollment is required."
 },
 {
@@ -8245,6 +10470,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not fingerprint is allowed on Keyguard."
 },
 {
@@ -8290,6 +10519,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not fingerprint is allowed for apps (through BiometricPrompt)."
 },
 {
@@ -8333,7 +10566,13 @@
 "key":"glanceable_hub_enabled",
 "const":"GLANCEABLE_HUB_ENABLED",
 "since":35,
-"readable":true
+"readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+}
 },
 {
 "ns":"secure",
@@ -8360,6 +10599,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the Global Actions Panel is enabled."
 },
 {
@@ -8376,6 +10619,24 @@
 "const":"HEARING_AID_CALL_ROUTING",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Default"
+],
+[
+"1",
+"Route to hearing aid"
+],
+[
+"2",
+"Route to device speaker"
+]
+],
+"src":"validator"
+},
 "desc":"Phone call routing value for hearing aid. It routes phone call to hearing aid or device speaker. 0 = Default 1 = Route to hearing aid 2 = Route to device speaker"
 },
 {
@@ -8384,6 +10645,24 @@
 "const":"HEARING_AID_MEDIA_ROUTING",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Default"
+],
+[
+"1",
+"Route to hearing aid"
+],
+[
+"2",
+"Route to device speaker"
+]
+],
+"src":"validator"
+},
 "desc":"Media routing value for hearing aid. It routes media to hearing aid or device speaker. 0 = Default 1 = Route to hearing aid 2 = Route to device speaker"
 },
 {
@@ -8392,6 +10671,24 @@
 "const":"HEARING_AID_NOTIFICATION_ROUTING",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Default"
+],
+[
+"1",
+"Route to hearing aid"
+],
+[
+"2",
+"Route to device speaker"
+]
+],
+"src":"validator"
+},
 "desc":"Notification routing value for hearing aid. It routes notification sounds to hearing aid or device speaker. 0 = Default 1 = Route to hearing aid 2 = Route to device speaker"
 },
 {
@@ -8400,6 +10697,24 @@
 "const":"HEARING_AID_RINGTONE_ROUTING",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Default"
+],
+[
+"1",
+"Route to hearing aid"
+],
+[
+"2",
+"Route to device speaker"
+]
+],
+"src":"validator"
+},
 "desc":"Ringtone routing value for hearing aid. It routes ringtone to hearing aid or device speaker. 0 = Default 1 = Route to hearing aid 2 = Route to device speaker"
 },
 {
@@ -8409,6 +10724,24 @@
 "since":34,
 "removedAfter":34,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Default"
+],
+[
+"1",
+"Route to hearing aid"
+],
+[
+"2",
+"Route to device speaker"
+]
+],
+"src":"description"
+},
 "desc":"System sounds routing value for hearing aid. It routes system sounds to hearing aid or device speaker. 0 = Default 1 = Route to hearing aid 2 = Route to device speaker"
 },
 {
@@ -8426,6 +10759,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to draw text with high contrast while in accessibility mode."
 },
 {
@@ -8434,6 +10771,10 @@
 "const":"HINGE_ANGLE_LIDEVENT_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether hinge angle lidevent is enabled."
 },
 {
@@ -8452,6 +10793,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the hush gesture has ever been used"
 },
 {
@@ -8469,6 +10814,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the in call notification is enabled to play sound during calls. The value is boolean (1 or 0)."
 },
 {
@@ -8478,6 +10827,20 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"None"
+],
+[
+"1",
+"Hangup"
+]
+],
+"src":"constants"
+},
 "desc":"What happens when the user presses the Back button while in-call and the screen is on. Values: 0 - The Back buttons does nothing different. 1 - The Back button hangs up the current call."
 },
 {
@@ -8487,6 +10850,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"1",
+"Screen off"
+],
+[
+"2",
+"Hangup"
+]
+],
+"src":"validator"
+},
 "desc":"What happens when the user presses the Power button while in-call and the screen is on. Values: 1 - The Power button turns off the screen and locks the device. (Default behavior) 2 - The Power button hangs up the current call."
 },
 {
@@ -8542,6 +10919,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable key repeats for Physical Keyboard. If set to false, continuous key presses on physical keyboard will not cause the pressed key to repeated."
 },
 {
@@ -8603,6 +10984,10 @@
 "const":"LOCATION_SHOW_SYSTEM_OPS",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not to show display system location accesses."
 },
 {
@@ -8636,6 +11021,24 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Unknown"
+],
+[
+"1",
+"System settings"
+],
+[
+"2",
+"Quick settings"
+]
+],
+"src":"constants"
+},
 "desc":"The App or module that changes the location mode."
 },
 {
@@ -8646,6 +11049,28 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"The preferred methods for checking location mode and listening for changes are via LocationManager#isLocationEnabled() and LocationManager#MODE_CHANGED_ACTION.",
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Off"
+],
+[
+"1",
+"Sensors only"
+],
+[
+"2",
+"Battery saving"
+],
+[
+"3",
+"High accuracy"
+]
+],
+"src":"constants"
+},
 "desc":"The current location mode of the device. Do not rely on this value being present or on ContentObserver notifications on the corresponding Uri."
 },
 {
@@ -8684,6 +11109,10 @@
 "const":"LOCATION_TIME_ZONE_DETECTION_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"The current location time zone detection enabled state for the user. See android.app.time.TimeManager#getTimeZoneCapabilitiesAndConfig for access. See android.app.time.TimeManager#updateTimeZoneConfiguration to update."
 },
 {
@@ -8704,6 +11133,20 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use android.app.KeyguardManager to determine the state and security level of the keyguard. Accessing this setting from an app that is targeting VERSION_CODES#M or later throws a SecurityException.",
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether autolock is enabled (0 = false, 1 = true)"
 },
 {
@@ -8714,6 +11157,20 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Starting in VERSION_CODES#JELLY_BEAN_MR1 the lockscreen uses Settings.System#HAPTIC_FEEDBACK_ENABLED. Accessing this setting from an app that is targeting VERSION_CODES#M or later throws a SecurityException.",
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether lock pattern will vibrate as user enters (0 = false, 1 = true)"
 },
 {
@@ -8724,6 +11181,20 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Accessing this setting from an app that is targeting VERSION_CODES#M or later throws a SecurityException.",
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether lock pattern is visible as user enters (0 = false, 1 = true)"
 },
 {
@@ -8734,6 +11205,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether the user has allowed notifications to be shown atop a securely locked screen in their full \"private\" form (same as when the device is unlocked). Type: int (0 for false, 1 for true)"
 },
 {
@@ -8789,6 +11264,10 @@
 "const":"LOCK_SCREEN_NOTIFICATION_MINIMALISM",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether to minimalize the number of notifications to show on the lockscreen. Type: int (0 for false, 1 for true)"
 },
 {
@@ -8819,6 +11298,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether notification display on the lock screen is enabled. Type: int (0 for false, 1 for true)"
 },
 {
@@ -8827,6 +11310,10 @@
 "const":"LOCK_SCREEN_SHOW_ONLY_UNSEEN_NOTIFICATIONS",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether \"seen\" notifications should be suppressed from the lockscreen. Type: int (0 for unset_off, 1 for true, 2 for false) 0 is the default value for phones, which is equivalent to off in effect, before the notification minimalism feature, this setting is default hidden to phones, we use 0 instead of 2 to mark that we need to hide this setting toggle in the Settings app."
 },
 {
@@ -8835,6 +11322,10 @@
 "const":"LOCK_SCREEN_SHOW_QR_CODE_SCANNER",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether qr code scanner should be accessible from the lockscreen"
 },
 {
@@ -8844,6 +11335,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether the lock screen should display silent notifications. Type: int (0 for false, 1 for true)"
 },
 {
@@ -8890,6 +11385,10 @@
 "const":"LOCKSCREEN_ALLOW_TRIVIAL_CONTROLS",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether trivial home controls can be used without authentication"
 },
 {
@@ -8898,6 +11397,10 @@
 "const":"LOCKSCREEN_SHOW_CONTROLS",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether home controls should be accessible from the lockscreen"
 },
 {
@@ -8906,6 +11409,10 @@
 "const":"LOCKSCREEN_SHOW_WALLET",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether wallet should be accessible from the lockscreen"
 },
 {
@@ -8914,6 +11421,10 @@
 "const":"LOCKSCREEN_USE_DOUBLE_LINE_CLOCK",
 "since":32,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to use the lockscreen double-line clock"
 },
 {
@@ -8922,6 +11433,10 @@
 "const":"LOCK_SCREEN_WEATHER_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether lockscreen weather is enabled."
 },
 {
@@ -8959,6 +11474,10 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the \"first time battery saver warning\" dialog needs to be shown (0: default) or not (1)."
 },
 {
@@ -8977,6 +11496,20 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether a DPC has been downloaded during provisioning. Type: int (0 for false, 1 for true) If this is true, then any attempts to begin setup again should result in factory reset"
 },
 {
@@ -8985,6 +11518,12 @@
 "const":"MANDATORY_BIOMETRICS",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Whether or not mandatory biometrics is enabled."
 },
 {
@@ -8993,6 +11532,12 @@
 "const":"MANDATORY_BIOMETRICS_REQUIREMENTS_SATISFIED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Whether or not requirements for mandatory biometrics is satisfied."
 },
 {
@@ -9010,6 +11555,24 @@
 "const":"MATCH_CONTENT_FRAME_RATE",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+null
+],
+[
+"1",
+null
+],
+[
+"2",
+null
+]
+],
+"src":"validator"
+},
 "desc":"User's preference for refresh rate switching. Values: 0 - Never switch refresh rates. 1 - Switch refresh rates only when it can be done seamlessly. (Default behaviour) 2 - Always prefer refresh rate switching even if it's going to have visual interruptions for the user."
 },
 {
@@ -9018,6 +11581,10 @@
 "const":"MEDIA_CONTROLS_LOCK_SCREEN",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable media controls on lock screen. When enabled, media controls will appear on lock screen."
 },
 {
@@ -9027,6 +11594,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the user allows minimal post processing or not. Values: 0 - Not allowed. Any preferences set through the Window.setPreferMinimalPostProcessing API will be ignored. 1 - Allowed. Any preferences set through the Window.setPreferMinimalPostProcessing API will be respected and the appropriate signals will be sent to display. (Default behaviour)"
 },
 {
@@ -9035,6 +11606,10 @@
 "const":"MIRROR_BUILT_IN_DISPLAY",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to mirror the built-in display on all connected displays."
 },
 {
@@ -9045,6 +11620,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"This settings is not used anymore.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to allow mock locations and location provider status to be injected into the LocationManager service for testing purposes during application development. These locations and status values override actual location and status information generated by network, gps, or other location providers."
 },
 {
@@ -9054,6 +11633,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not alert sounds are played on StorageManagerService events. (0 = false, 1 = true)"
 },
 {
@@ -9063,6 +11646,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not UMS auto-starts on UMS host detection. (0 = false, 1 = true)"
 },
 {
@@ -9072,6 +11659,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not a notification is displayed while UMS is enabled. (0 = false, 1 = true)"
 },
 {
@@ -9081,6 +11672,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not a notification is displayed on UMS host detection. (0 = false, 1 = true)"
 },
 {
@@ -9107,6 +11702,10 @@
 "const":"NAV_BAR_FORCE_VISIBLE",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether the nav bar is forced to always be visible, even in immersive mode. Type: int (0 for false, 1 for true)"
 },
 {
@@ -9115,6 +11714,10 @@
 "const":"NAV_BAR_KIDS_MODE",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether the device is in kids nav mode. Type: int (0 for false, 1 for true)"
 },
 {
@@ -9124,6 +11727,24 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+null
+],
+[
+"1",
+null
+],
+[
+"2",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Navigation bar mode. 0 = 3 button 1 = 2 button 2 = fully gestural"
 },
 {
@@ -9132,6 +11753,28 @@
 "const":"NAVIGATION_MODE_RESTORE",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+null
+],
+[
+"0",
+null
+],
+[
+"1",
+null
+],
+[
+"2",
+null
+]
+],
+"src":"validator"
+},
 "desc":"The value is from another(source) device's #NAVIGATION_MODE during restore. It's supposed to be written only by com.android.providers.settings.SettingsHelper. This setting should not be added into backup array. Value: -1 = Can't get value from restore(default), 0 = 3 button, 1 = 2 button, 2 = fully gestural."
 },
 {
@@ -9203,6 +11846,12 @@
 "since":25,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":2,
+"src":"validator"
+},
 "desc":"Control whether Night display will automatically activate/deactivate."
 },
 {
@@ -9248,6 +11897,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the launcher should show any notification badges. The value is boolean (1 or 0)."
 },
 {
@@ -9257,6 +11910,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When enabled, notifications able to bubble will display an affordance allowing the user to bubble them. The value is boolean (1 to enable or 0 to disable)."
 },
 {
@@ -9266,6 +11923,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether notifications are dismissed by a right-to-left swipe (instead of a left-to-right swipe)."
 },
 {
@@ -9275,6 +11936,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When enabled the system will maintain a rolling history of received notifications. When disabled the history will be disabled and deleted. The value 1 - enable, 0 - disable"
 },
 {
@@ -9303,6 +11968,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to indicate that on device captions are enabled."
 },
 {
@@ -9311,6 +11980,10 @@
 "const":"ODI_CAPTIONS_VOLUME_UI_ENABLED",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to indicate live caption button show or hide in the volume rocker."
 },
 {
@@ -9343,6 +12016,10 @@
 "const":"ONE_HANDED_MODE_ACTIVATED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether One-Handed mode is currently activated."
 },
 {
@@ -9351,6 +12028,10 @@
 "const":"ONE_HANDED_MODE_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"For user preference if One-Handed Mode enabled."
 },
 {
@@ -9453,6 +12134,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether the people strip is enabled."
 },
 {
@@ -9462,6 +12147,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether power menu content (cards, passes, controls) will be shown when device is locked. 0 indicates hide and 1 indicates show. A non existent value will be treated as hide."
 },
 {
@@ -9471,6 +12160,28 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Tty off"
+],
+[
+"1",
+"Tty full"
+],
+[
+"2",
+"Tty hco"
+],
+[
+"3",
+"Tty vco"
+]
+],
+"src":"validator"
+},
 "desc":"The preferred TTY mode 0 = TTy Off, CDMA default 1 = TTY Full 2 = TTY HCO 3 = TTY VCO"
 },
 {
@@ -9488,6 +12199,24 @@
 "const":"PRIVATE_SPACE_AUTO_LOCK",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"On device lock"
+],
+[
+"1",
+"After inactivity"
+],
+[
+"2",
+"After device restart"
+]
+],
+"src":"constants"
+},
 "desc":"Store auto lock value for private space. The possible values are defined in PrivateSpaceAutoLockOption."
 },
 {
@@ -9515,6 +12244,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not to enable media resumption When enabled, media controls in quick settings will populate on boot and persist if resumable via a MediaBrowserService."
 },
 {
@@ -9539,6 +12272,12 @@
 "const":"REDUCE_BRIGHT_COLORS_LEVEL",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":100,
+"src":"validator"
+},
 "desc":"Setting that specifies the level of Reduce Bright Colors in intensity. The range is [0, 100]."
 },
 {
@@ -9547,6 +12286,10 @@
 "const":"REDUCE_BRIGHT_COLORS_PERSIST_ACROSS_REBOOTS",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting that specifies whether Reduce Bright Colors should persist across reboots."
 },
 {
@@ -9555,6 +12298,20 @@
 "const":"RELEASE_COMPRESS_BLOCKS_ON_INSTALL",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether or not compress blocks should be released on install. The setting only determines if the platform will attempt to release compress blocks; it does not guarantee that the files will have their compress blocks released. Compression is currently only supported on some f2fs filesystems. Type: int (0 for false, 1 for true)"
 },
 {
@@ -9579,6 +12336,10 @@
 "const":"RTT_CALLING_MODE",
 "since":28,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"User-selected RTT mode. When on, outgoing and incoming calls will be answered as RTT calls when supported by the device and carrier. Boolean value. 0 = OFF 1 = ON"
 },
 {
@@ -9587,6 +12348,10 @@
 "const":"SCREEN_OFF_UNLOCK_UDFPS_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not the UDFPS device is enabling the screen off unlock settings."
 },
 {
@@ -9596,6 +12361,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"src":"validator"
+},
 "desc":"Used by DisplayManager to backup/restore the user-selected resolution mode."
 },
 {
@@ -9605,6 +12374,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If screensavers are enabled, whether the screensaver should be automatically launched when the device is inserted into a (desk) dock."
 },
 {
@@ -9614,6 +12387,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If screensavers are enabled, whether the screensaver should be automatically launched when the device is stationary and upright."
 },
 {
@@ -9623,6 +12400,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If screensavers are enabled, whether the screensaver should be automatically launched when the screen times out when not on battery."
 },
 {
@@ -9640,6 +12421,12 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"list",
+"item":"component",
+"sep":",",
+"src":"validator"
+},
 "desc":"The user's chosen screensaver components. These will be launched by the PhoneWindowManager after a timeout when not on battery, or upon dock insertion (if SCREENSAVER_ACTIVATE_ON_DOCK is set to 1)."
 },
 {
@@ -9658,6 +12445,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether screensavers are enabled."
 },
 {
@@ -9675,6 +12466,10 @@
 "const":"SCREENSAVER_HOME_CONTROLS_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether home controls are enabled to be shown over the screensaver by the user."
 },
 {
@@ -9683,6 +12478,10 @@
 "const":"SEARCH_ALL_ENTRYPOINTS_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether all entrypoints (e.g. long-press home, long-press nav handle) can trigger contextual search."
 },
 {
@@ -9692,6 +12491,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to indicate that content filters should be enabled in web search engines. 0 = Off 1 = Filter"
 },
 {
@@ -9873,6 +12676,20 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use Global.SECURE_FRP_MODE",
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether the device is under restricted secure FRP mode. Secure FRP mode is enabled when the device is under FRP. On solving of FRP challenge, device is removed from this mode. Type: int (0 for false, 1 for true)"
 },
 {
@@ -9914,6 +12731,10 @@
 "const":"SFPS_PERFORMANT_AUTH_ENABLED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not a SFPS device is enabling the performant auth setting. The \"_V2\" suffix was added to re-introduce the default behavior for users. See b/265264294 fore more details."
 },
 {
@@ -9923,6 +12744,10 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If nonzero, crashes in foreground processes will bring up a dialog. Otherwise, the process will be silently killed."
 },
 {
@@ -9932,6 +12757,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to show the IME when a hard keyboard is connected. This is a boolean that determines if the IME should be shown when a hard keyboard is attached."
 },
 {
@@ -9941,6 +12770,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not media is shown automatically when bypassing as a heads up."
 },
 {
@@ -9959,6 +12792,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether snooze options should be shown on notifications Type: int (0 for false, 1 for true)"
 },
 {
@@ -9976,6 +12813,20 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"constants"
+},
 "desc":"Control if rotation suggestions are sent to System UI when in rotation locked mode. Done to enable screen rotation while the screen rotation is locked. Enabling will poll the accelerometer in rotation locked mode. If 0, then rotation suggestions are not sent to System UI. If 1, suggestions are sent."
 },
 {
@@ -10041,6 +12892,10 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Gesture that silences sound (alarms, notification, calls)."
 },
 {
@@ -10165,6 +13020,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether spell checker is enabled or not."
 },
 {
@@ -10173,6 +13032,10 @@
 "const":"STATUS_BAR_SHOW_VIBRATE_ICON",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to show the vibrate icon in the Status Bar (default off)"
 },
 {
@@ -10182,6 +13045,10 @@
 "since":34,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether stylus button presses are disabled. This is a boolean that determines if stylus buttons are ignored."
 },
 {
@@ -10191,6 +13058,24 @@
 "since":34,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+null
+],
+[
+"0",
+null
+],
+[
+"1",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Toggle for enabling stylus handwriting. When enabled, current Input method receives stylus MotionEvents if an Editor is focused."
 },
 {
@@ -10200,6 +13085,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Toggle for enabling stylus pointer icon. Pointer icons for styluses will only be be shown when this is enabled. Enabling this alone won't enable the stylus pointer; config_enableStylusPointerIcon needs to be true as well."
 },
 {
@@ -10210,6 +13099,20 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"The prefix for a category name that indicates whether a suggested action from that category was marked as completed. Type: int (0 for false, 1 for true)"
 },
 {
@@ -10236,6 +13139,10 @@
 "const":"SWIPE_BOTTOM_TO_NOTIFICATION_ENABLED",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"For user preference if swipe bottom to expand notification gesture enabled."
 },
 {
@@ -10254,6 +13161,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Defines whether managed profile ringtones should be synced from it's parent profile 0 = ringtones are not synced 1 = ringtones are synced from the profile's parent (default) This value is only used for managed profiles."
 },
 {
@@ -10263,6 +13174,10 @@
 "since":25,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether SystemUI navigation keys is enabled."
 },
 {
@@ -10281,6 +13196,10 @@
 "since":30,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether tap gesture is enabled."
 },
 {
@@ -10289,6 +13208,10 @@
 "const":"TAPS_APP_TO_EXIT",
 "since":31,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"For user taps app to exit One-Handed Mode."
 },
 {
@@ -10333,6 +13256,10 @@
 "const":"TOUCH_EXPLORATION_ENABLED",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If touch exploration is enabled."
 },
 {
@@ -10342,6 +13269,12 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"list",
+"item":"component",
+"sep":":",
+"src":"validator"
+},
 "desc":"List of the accessibility services to which the user has granted permission to put the device into touch exploration mode."
 },
 {
@@ -10351,6 +13284,20 @@
 "since":34,
 "removedAfter":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether the trackpad back gesture is enabled. Type: int (0 for false, 1 for true)"
 },
 {
@@ -10360,6 +13307,20 @@
 "since":34,
 "removedAfter":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether the trackpad home gesture is enabled. Type: int (0 for false, 1 for true)"
 },
 {
@@ -10369,6 +13330,20 @@
 "since":34,
 "removedAfter":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether the trackpad notification gesture is enabled. Type: int (0 for false, 1 for true)"
 },
 {
@@ -10378,6 +13353,20 @@
 "since":34,
 "removedAfter":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether the trackpad overview gesture is enabled. Type: int (0 for false, 1 for true)"
 },
 {
@@ -10387,6 +13376,20 @@
 "since":34,
 "removedAfter":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Indicates whether the trackpad quick switch gesture is enabled. Type: int (0 for false, 1 for true)"
 },
 {
@@ -10477,6 +13480,12 @@
 "const":"TTS_ENABLED_PLUGINS",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"list",
+"item":"package",
+"sep":" ",
+"src":"validator"
+},
 "desc":"Space delimited list of plugin packages that are enabled."
 },
 {
@@ -10496,6 +13505,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the TTY mode mode is enabled. 0 = disabled 1 = enabled"
 },
 {
@@ -10532,6 +13545,20 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"False"
+],
+[
+"1",
+"True"
+]
+],
+"src":"description"
+},
 "desc":"Whether the current user has been set up via setup wizard (0 = false, 1 = true) This value differs from USER_SETUP_COMPLETE in that it can be reset back to 0 in case SetupWizard has been re-enabled on TV devices."
 },
 {
@@ -10595,6 +13622,20 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Disabled"
+],
+[
+"1",
+"Enabled"
+]
+],
+"src":"description"
+},
 "desc":"Toggle to enable/disable for the apps to use the Ui translation for Views. The value indicates whether the Ui translation is enabled by the user. Type: int (0 for disabled, 1 for enabled)"
 },
 {
@@ -10622,6 +13663,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Automatic routing is enabled"
+],
+[
+"1",
+"Automatic routing is disabled"
+]
+],
+"src":"description"
+},
 "desc":"Whether automatic routing of system audio to USB audio peripheral is disabled. The value is boolean (1 or 0), where 1 means automatic routing is disabled, and 0 means automatic routing is enabled."
 },
 {
@@ -10641,6 +13696,10 @@
 "hidden":true,
 "readable":true,
 "systemApi":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Indicates whether the current user has completed setup via the setup wizard. Type: int (0 for false, 1 for true)"
 },
 {
@@ -10675,6 +13734,10 @@
 "const":"VISUAL_QUERY_ACCESSIBILITY_DETECTION_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not the accessibility data streaming is enbled for the VisualQueryDetectedResult#setAccessibilityDetectionData."
 },
 {
@@ -10728,6 +13791,10 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Behavior of the display while in VR mode. One of #VR_DISPLAY_MODE_LOW_PERSISTENCE or #VR_DISPLAY_MODE_OFF."
 },
 {
@@ -10737,6 +13804,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the device should wake when the wake gesture sensor detects motion."
 },
 {
@@ -10745,6 +13816,10 @@
 "const":"WEAR_TALKBACK_ENABLED",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Is talkback service enabled or not. 0 == no, 1 == yes"
 },
 {
@@ -10762,6 +13837,28 @@
 "const":"WHEN_TO_START_GLANCEABLE_HUB",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Never"
+],
+[
+"1",
+"While charging always"
+],
+[
+"2",
+"While upright"
+],
+[
+"3",
+"While docked"
+]
+],
+"src":"validator"
+},
 "desc":"Indicates when to start glanceable hub. Possible values are: 0: Never 1: While charging always 2: While upright and charging 3: While docked"
 },
 {
@@ -10899,6 +13996,20 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"-1",
+"Prompt"
+],
+[
+"0",
+"Forever"
+]
+],
+"src":"constants"
+},
 "desc":"If 0, turning on dnd manually will last indefinitely. Else if non-negative, turning on dnd manually will last for this many minutes. Else (if negative), turning on dnd manually will surface a dialog that prompts user to specify a duration."
 },
 {
@@ -10926,7 +14037,11 @@
 "key":"SHOW_GTALK_SERVICE_STATUS",
 "const":"SHOW_GTALK_SERVICE_STATUS",
 "since":21,
-"readable":true
+"readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+}
 },
 {
 "ns":"system",
@@ -10935,6 +14050,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"One of the sip call options: Only if destination is a SIP address."
 },
 {
@@ -10944,6 +14063,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"One of the sip call options: Always use SIP with network access."
 },
 {
@@ -10954,7 +14077,11 @@
 "hidden":true,
 "readable":true,
 "deprecated":true,
-"deprecatedNote":"Use SIP_ALWAYS or SIP_ADDRESS_ONLY instead. Formerly used to indicate that the user should be prompted each time a call is made whether it should be placed using SIP. The com.android.providers.settings.DatabaseHelper replaces this with SIP_ADDRESS_ONLY."
+"deprecatedNote":"Use SIP_ALWAYS or SIP_ADDRESS_ONLY instead. Formerly used to indicate that the user should be prompted each time a call is made whether it should be placed using SIP. The com.android.providers.settings.DatabaseHelper replaces this with SIP_ADDRESS_ONLY.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+}
 },
 {
 "ns":"system",
@@ -10962,6 +14089,10 @@
 "const":"ACCELEROMETER_ROTATION",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Control whether the accelerometer will be used to change screen orientation. If 0, it will not be used unless explicitly requested by the application; if 1, it will be used by default unless explicitly disabled by the application."
 },
 {
@@ -10973,6 +14104,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use android.provider.Settings.Secure#ADAPTIVE_SLEEP instead.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Control whether to enable adaptive sleep mode."
 },
 {
@@ -10982,6 +14117,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Is advanced settings mode turned on. 0 == no, 1 == yes"
 },
 {
@@ -11005,6 +14144,28 @@
 "const":"ALARM_VIBRATION_INTENSITY",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Vibration is disabled"
+],
+[
+"1",
+"Weak vibrations"
+],
+[
+"2",
+"Medium vibrations"
+],
+[
+"3",
+"Strong vibrations"
+]
+],
+"src":"validator"
+},
 "desc":"The intensity of alarm vibrations, if configurable. Not all devices are capable of changing their vibration intensity; on these devices there will likely be no difference between the various vibration intensities except for intensity 0 (off) and the rest. Values: 0 - Vibration is disabled 1 - Weak vibrations 2 - Medium vibrations 3 - Strong vibrations"
 },
 {
@@ -11014,6 +14175,10 @@
 "since":33,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether applying ramping ringer on incoming phone call ringtone. 1 = apply ramping ringer 0 = do not apply ramping ringer"
 },
 {
@@ -11022,6 +14187,10 @@
 "const":"TEXT_AUTO_CAPS",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to enable Auto Caps in text editors. 1 = On, 0 = Off"
 },
 {
@@ -11030,6 +14199,10 @@
 "const":"AUTO_LAUNCH_MEDIA_CONTROLS",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether auto-launching media controls is enabled on wearable devices. The valid values for this key are: 0 (disabled) or 1 (enabled)."
 },
 {
@@ -11038,6 +14211,10 @@
 "const":"TEXT_AUTO_PUNCTUATE",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to enable Auto Punctuate in text editors. 1 = On, 0 = Off. This feature converts two spaces to a \".\" and space."
 },
 {
@@ -11046,6 +14223,10 @@
 "const":"TEXT_AUTO_REPLACE",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to enable Auto Replace (AutoText) in text editors. 1 = On, 0 = Off"
 },
 {
@@ -11054,6 +14235,12 @@
 "const":"BLUETOOTH_DISCOVERABILITY",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":2,
+"src":"validator"
+},
 "desc":"Determines whether remote devices may discover and/or connect to this device. Type: INT 2 -- discoverable and connectable 1 -- connectable but not discoverable 0 -- neither connectable nor discoverable"
 },
 {
@@ -11070,6 +14257,10 @@
 "const":"CAMERA_FLASH_NOTIFICATION",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to enable camera flash notification feature. 0 = Off 1 = On"
 },
 {
@@ -11078,6 +14269,12 @@
 "const":"CV_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":1,
+"src":"validator"
+},
 "desc":"Setting to enable CV (proprietary)"
 },
 {
@@ -11086,6 +14283,10 @@
 "const":"CLOCKWORK_BLUETOOTH_SETTINGS_PREF",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether bluetooth is on or off on wearable devices. The valid values for this key are: 0 (disabled) or 1 (enabled)."
 },
 {
@@ -11114,6 +14315,20 @@
 "removedAfter":34,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Off"
+],
+[
+"1",
+"On"
+]
+],
+"src":"description"
+},
 "desc":"Whether desktop mode is enabled or not. 0 = off 1 = on"
 },
 {
@@ -11123,6 +14338,12 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"min":0.25,
+"max":5.0,
+"src":"validator"
+},
 "desc":"Default scaling factor for fonts for the specific device, float. The value is read from the R.dimen.def_device_font_scale configuration property."
 },
 {
@@ -11133,6 +14354,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"This setting is no longer used.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether or not to dim the screen. 0=no 1=yes"
 },
 {
@@ -11158,6 +14383,10 @@
 "const":"DTMF_TONE_WHEN_DIALING",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the audible DTMF tones are played by the dialer when dialing. The value is boolean (1 or 0)."
 },
 {
@@ -11166,6 +14395,10 @@
 "const":"DTMF_TONE_TYPE_WHEN_DIALING",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"CDMA only settings DTMF tone type played by the dialer when dialing. 0 = Normal 1 = Long"
 },
 {
@@ -11183,6 +14416,12 @@
 "const":"END_BUTTON_BEHAVIOR",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":3,
+"src":"validator"
+},
 "desc":"What happens when the user presses the end call button if they're not on a call. Values: 0 - The end button does nothing. 1 - The end button goes to the home screen. 2 - The end button puts the device to sleep and locks the keyguard. 3 - The end button goes to the home screen. If the user is already on the home screen, it puts the device to sleep."
 },
 {
@@ -11200,6 +14439,12 @@
 "const":"FONT_SCALE",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"float",
+"min":0.25,
+"max":5.0,
+"src":"validator"
+},
 "desc":"Scaling factor for fonts, float."
 },
 {
@@ -11210,6 +14455,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Replaced by using android.os.VibrationAttributes#USAGE_TOUCH on vibrations. User settings are applied automatically by the service and should not be applied by individual apps.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether haptic feedback (Vibrate on tap) is enabled. The value is boolean (1 or 0)."
 },
 {
@@ -11219,6 +14468,28 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Vibration is disabled"
+],
+[
+"1",
+"Weak vibrations"
+],
+[
+"2",
+"Medium vibrations"
+],
+[
+"3",
+"Strong vibrations"
+]
+],
+"src":"validator"
+},
 "desc":"The intensity of haptic feedback vibrations, if configurable. Not all devices are capable of changing their feedback intensity; on these devices there will likely be no difference between the various vibration intensities except for intensity 0 (off) and the rest. Values: 0 - Vibration is disabled 1 - Weak vibrations 2 - Medium vibrations 3 - Strong vibrations"
 },
 {
@@ -11227,6 +14498,28 @@
 "const":"HARDWARE_HAPTIC_FEEDBACK_INTENSITY",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Vibration is disabled"
+],
+[
+"1",
+"Weak vibrations"
+],
+[
+"2",
+"Medium vibrations"
+],
+[
+"3",
+"Strong vibrations"
+]
+],
+"src":"validator"
+},
 "desc":"The intensity of haptic feedback vibrations for interaction with hardware components from the device, like buttons and sensors, if configurable. Not all devices are capable of changing their feedback intensity; on these devices there will likely be no difference between the various vibration intensities except for intensity 0 (off) and the rest. Values: 0 - Vibration is disabled 1 - Weak vibrations 2 - Medium vibrations 3 - Strong vibrations"
 },
 {
@@ -11236,6 +14529,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the hearing aid is enabled. The value is boolean (1 or 0)."
 },
 {
@@ -11245,6 +14542,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Control whether the rotation lock toggle in the System UI should be hidden. Typically this is done for accessibility purposes to make it harder for the user to accidentally toggle the rotation lock while the display rotation has been locked for accessibility. If 0, then rotation lock toggle is not hidden for accessibility (although it may be unavailable for other reasons). If 1, then the rotation lock toggle is hidden."
 },
 {
@@ -11263,6 +14564,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether keyboard vibration feedback is enabled. The value is boolean (1 or 0)."
 },
 {
@@ -11298,6 +14603,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether lock-to-app will be triggered by long-press on recents."
 },
 {
@@ -11316,6 +14625,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the lockscreen should be completely disabled."
 },
 {
@@ -11325,6 +14638,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to play sounds when the keyguard is shown and dismissed."
 },
 {
@@ -11334,6 +14651,12 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"min":-1.0,
+"max":1.0,
+"src":"validator"
+},
 "desc":"Master balance (float -1.f = 100% left, 0.f = dead center, 1.f = 100% right)."
 },
 {
@@ -11343,6 +14666,10 @@
 "since":24,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Master mono (int 1 = mono, 0 = normal)."
 },
 {
@@ -11360,6 +14687,28 @@
 "const":"MEDIA_VIBRATION_INTENSITY",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Vibration is disabled"
+],
+[
+"1",
+"Weak vibrations"
+],
+[
+"2",
+"Medium vibrations"
+],
+[
+"3",
+"Strong vibrations"
+]
+],
+"src":"validator"
+},
 "desc":"The intensity of media vibrations, if configurable. This includes any vibration that is part of media, such as music, movie, soundtrack, game or animations. Not all devices are capable of changing their vibration intensity; on these devices there will likely be no difference between the various vibration intensities except for intensity 0 (off) and the rest. Values: 0 - Vibration is disabled 1 - Weak vibrations 2 - Medium vibrations 3 - Strong vibrations"
 },
 {
@@ -11369,6 +14718,20 @@
 "since":21,
 "removedAfter":23,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Not muted"
+],
+[
+"1",
+"Mute"
+]
+],
+"src":"description"
+},
 "desc":"Microphone mute (int 1 = mute, 0 = not muted)."
 },
 {
@@ -11394,6 +14757,10 @@
 "const":"MOUSE_POINTER_ACCELERATION_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether mouse acceleration is enabled. When enabled, the mouse cursor will accelerate as the mouse moves faster."
 },
 {
@@ -11402,6 +14769,10 @@
 "const":"MOUSE_REVERSE_VERTICAL_SCROLLING",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable reversed vertical scrolling for connected mice. When enabled, scrolling down on the mouse wheel will move the screen up and vice versa."
 },
 {
@@ -11410,6 +14781,10 @@
 "const":"MOUSE_SCROLLING_ACCELERATION",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable mouse scrolling acceleration. When enabled, mouse scrolling is accelerated based on the user's scrolling speed. When disabled, mouse scrolling speed becomes directly proportional to the speed at which the wheel is turned."
 },
 {
@@ -11418,6 +14793,12 @@
 "const":"MOUSE_SCROLLING_SPEED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":-7,
+"max":7,
+"src":"validator"
+},
 "desc":"Mouse scrolling speed setting. This is an integer value in a range between -7 and +7, so there are 15 possible values. The setting only applies when mouse scrolling acceleration is not enabled. -7 = slowest 0 = default speed +7 = fastest"
 },
 {
@@ -11426,6 +14807,10 @@
 "const":"MOUSE_SWAP_PRIMARY_BUTTON",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable swapping the primary button for connected mice. When enabled, right clicking will be the primary button and left clicking will be the secondary button (e.g. show menu)."
 },
 {
@@ -11461,6 +14846,10 @@
 "const":"NOTIFICATION_COOLDOWN_ALL",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When enabled, notification cooldown will apply to all notifications. Otherwise cooldown will only apply to conversations. The value 1 - enable, 0 - disable Only valid if NOTIFICATION_COOLDOWN_ENABLED is enabled."
 },
 {
@@ -11470,6 +14859,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When enabled, notifications attention effects: sound, vibration, flashing will have a cooldown timer. The value 1 - enable, 0 - disable"
 },
 {
@@ -11478,6 +14871,10 @@
 "const":"NOTIFICATION_COOLDOWN_VIBRATE_UNLOCKED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"When enabled, notification attention effects will be restricted to vibration only as long as the screen is unlocked. The value 1 - enable, 0 - disable"
 },
 {
@@ -11487,6 +14884,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the notification LED should repeatedly flash when a notification is pending. The value is boolean (1 or 0)."
 },
 {
@@ -11511,6 +14912,28 @@
 "since":28,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Vibration is disabled"
+],
+[
+"1",
+"Weak vibrations"
+],
+[
+"2",
+"Medium vibrations"
+],
+[
+"3",
+"Strong vibrations"
+]
+],
+"src":"validator"
+},
 "desc":"The intensity of notification vibrations, if configurable. Not all devices are capable of changing their vibration intensity; on these devices there will likely be no difference between the various vibration intensities except for intensity 0 (off) and the rest. Values: 0 - Vibration is disabled 1 - Weak vibrations 2 - Medium vibrations 3 - Strong vibrations"
 },
 {
@@ -11521,6 +14944,10 @@
 "hidden":true,
 "readable":true,
 "deprecated":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the notifications should use the ring volume (value of 1) or a separate notification volume (value of 0). In most cases, users will have this enabled so the notification and ringer volumes will be the same. However, power users can disable this and use the separate notification volume control. Note: This is a one-off setting that will be removed in the future when there is profile support. For this reason, it is kept hidden from the public APIs."
 },
 {
@@ -11539,6 +14966,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"src":"validator"
+},
 "desc":"Pointer fill style, specified by android.view.PointerIcon.PointerIconVectorStyleFill constants."
 },
 {
@@ -11548,6 +14979,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Show pointer location on screen? 0 = no 1 = yes"
 },
 {
@@ -11557,6 +14992,10 @@
 "since":35,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"src":"validator"
+},
 "desc":"Pointer scale setting. This float value represents the scale by which the size of the pointer increases."
 },
 {
@@ -11565,7 +15004,13 @@
 "const":"POINTER_SPEED",
 "since":21,
 "hidden":true,
-"readable":true
+"readable":true,
+"ctl":{
+"t":"float",
+"min":-7,
+"max":7,
+"src":"validator"
+}
 },
 {
 "ns":"system",
@@ -11574,6 +15019,10 @@
 "since":36,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"int",
+"src":"validator"
+},
 "desc":"Pointer stroke style, specified by android.view.PointerIcon.PointerIconVectorStyleStroke constants."
 },
 {
@@ -11591,6 +15040,28 @@
 "since":29,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Vibration is disabled"
+],
+[
+"1",
+"Weak vibrations"
+],
+[
+"2",
+"Medium vibrations"
+],
+[
+"3",
+"Strong vibrations"
+]
+],
+"src":"validator"
+},
 "desc":"The intensity of ringtone vibrations, if configurable. Not all devices are capable of changing their vibration intensity; on these devices there will likely be no difference between the various vibration intensities except for intensity 0 (off) and the rest. Values: 0 - Vibration is disabled 1 - Weak vibrations 2 - Medium vibrations 3 - Strong vibrations"
 },
 {
@@ -11615,6 +15086,12 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"float",
+"min":-1,
+"max":1,
+"src":"validator"
+},
 "desc":"Adjustment to auto-brightness to make it generally more (>0.0 -1.0) bright."
 },
 {
@@ -11623,6 +15100,24 @@
 "const":"SCREEN_BRIGHTNESS",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"1",
+"Automatic bright"
+],
+[
+"2",
+"Automatic normal"
+],
+[
+"3",
+"Automatic dim"
+]
+],
+"src":"constants"
+},
 "desc":"The screen backlight brightness between 1 (minimum) and 255 (maximum). Use android.view.WindowManager.LayoutParams#screenBrightness to set the screen brightness instead."
 },
 {
@@ -11641,6 +15136,12 @@
 "const":"SCREEN_BRIGHTNESS_FOR_ALS",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":1,
+"max":3,
+"src":"validator"
+},
 "desc":"The screen backlight brightness for automatic mode. Value should be one of: SCREEN_BRIGHTNESS_AUTOMATIC_BRIGHT SCREEN_BRIGHTNESS_AUTOMATIC_NORMAL SCREEN_BRIGHTNESS_AUTOMATIC_DIM"
 },
 {
@@ -11669,6 +15170,10 @@
 "const":"SCREEN_BRIGHTNESS_MODE",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether to enable automatic brightness mode. Value can be set to #SCREEN_BRIGHTNESS_MODE_MANUAL or #SCREEN_BRIGHTNESS_MODE_AUTOMATIC. If #SCREEN_BRIGHTNESS_MODE_AUTOMATIC is set, the system may change #SCREEN_BRIGHTNESS automatically."
 },
 {
@@ -11677,6 +15182,10 @@
 "const":"SCREEN_FLASH_NOTIFICATION",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to enable screen flash notification feature. 0 = Off 1 = On"
 },
 {
@@ -11701,6 +15210,10 @@
 "const":"SETUP_WIZARD_HAS_RUN",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the setup wizard has been run before (on first boot), or if it still needs to be run. nonzero = it has been run in the past 0 = it has not been run in the past"
 },
 {
@@ -11709,6 +15222,10 @@
 "const":"SHOW_KEY_PRESSES",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Show key presses dispatched to focused windows on the screen. 0 = no 1 = yes"
 },
 {
@@ -11717,6 +15234,10 @@
 "const":"TEXT_SHOW_PASSWORD",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to showing password characters in text editors. 1 = On, 0 = Off"
 },
 {
@@ -11725,6 +15246,10 @@
 "const":"SHOW_ROTARY_INPUT",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Show rotary input dispatched to focused windows on the screen. 0 = no 1 = yes"
 },
 {
@@ -11734,6 +15259,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Show touch positions on screen? 0 = no 1 = yes"
 },
 {
@@ -11743,7 +15272,11 @@
 "since":21,
 "readable":true,
 "deprecated":true,
-"deprecatedNote":"Each application that shows web suggestions should have its own setting for this."
+"deprecatedNote":"Each application that shows web suggestions should have its own setting for this.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+}
 },
 {
 "ns":"system",
@@ -11752,6 +15285,20 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"SIP_ALWAYS",
+null
+],
+[
+"SIP_ADDRESS_ONLY",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Call Preference String. \"SIP_ALWAYS\" : Always use SIP with network access \"SIP_ADDRESS_ONLY\" : Only if destination is a SIP address"
 },
 {
@@ -11761,6 +15308,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Receive incoming SIP calls? 0 = no 1 = yes"
 },
 {
@@ -11769,6 +15320,10 @@
 "const":"SOUND_EFFECTS_ENABLED",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the sounds effects (key clicks, lid open ...) are enabled. The value is boolean (1 or 0)."
 },
 {
@@ -11778,6 +15333,10 @@
 "since":26,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Setting to determine whether or not to show the battery percentage in the status bar. 0 - Don't show percentage 1 - Show percentage"
 },
 {
@@ -11795,6 +15354,20 @@
 "const":"TIME_12_24",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"12",
+null
+],
+[
+"24",
+null
+]
+],
+"src":"validator"
+},
 "desc":"Display the user's times, e.g. in the status bar, as 12 or 24 hours. 24 = 24 hour 12 = 12 hour [unset] = use the device locale's default"
 },
 {
@@ -11803,6 +15376,10 @@
 "const":"TOUCHPAD_ACCELERATION_ENABLED",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether touchpad acceleration is enabled. When enabled, the speed of the pointer will increase as the user moves their finger faster on the touchpad."
 },
 {
@@ -11812,6 +15389,10 @@
 "since":34,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to invert the touchpad scrolling direction. If set to 1 (the default), moving two fingers downwards on the touchpad will scroll upwards, consistent with normal touchscreen scrolling. If set to 0, moving two fingers downwards will scroll downwards."
 },
 {
@@ -11820,6 +15401,12 @@
 "const":"TOUCHPAD_POINTER_SPEED",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"int",
+"min":-7,
+"max":7,
+"src":"validator"
+},
 "desc":"Touchpad pointer speed setting. This is an integer value in a range between -7 and +7, so there are 15 possible values. -7 = slowest 0 = default speed +7 = fastest"
 },
 {
@@ -11828,6 +15415,10 @@
 "const":"TOUCHPAD_RIGHT_CLICK_ZONE",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable a right-click zone on touchpads. When set to 1, pressing to click in a section on the right-hand side of the touchpad will result in a context click (a.k.a. right click)."
 },
 {
@@ -11836,6 +15427,10 @@
 "const":"TOUCHPAD_SYSTEM_GESTURES",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable system gestures (three- and four-finger swipes) on touchpads."
 },
 {
@@ -11844,6 +15439,10 @@
 "const":"TOUCHPAD_TAP_DRAGGING",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable tap dragging on touchpads."
 },
 {
@@ -11852,6 +15451,10 @@
 "const":"TOUCHPAD_TAP_TO_CLICK",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to enable tap-to-click on touchpads."
 },
 {
@@ -11868,6 +15471,10 @@
 "const":"TOUCHPAD_VISUALIZER",
 "since":36,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Show touchpad input visualization on screen. 0 = no 1 = yes"
 },
 {
@@ -11877,6 +15484,28 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"enum",
+"opts":[
+[
+"0",
+"Off"
+],
+[
+"1",
+"Full"
+],
+[
+"2",
+"Vco"
+],
+[
+"3",
+"Hco"
+]
+],
+"src":"validator"
+},
 "desc":"CDMA only settings TTY Mode 0 = OFF 1 = FULL 2 = VCO 3 = HCO"
 },
 {
@@ -11885,6 +15514,10 @@
 "const":"UNREAD_NOTIFICATION_DOT_INDICATOR",
 "since":34,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Controls whether the unread notification dot indicator is shown on wearable devices. The valid values for this key are: 0 (disabled) or 1 (enabled)."
 },
 {
@@ -11893,6 +15526,12 @@
 "const":"USER_ROTATION",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"int",
+"min":0,
+"max":3,
+"src":"validator"
+},
 "desc":"Default screen rotation when no other policy applies. When #ACCELEROMETER_ROTATION is zero and no on-screen Activity expresses a preference, this rotation value will be used. Must be one of the constants."
 },
 {
@@ -11902,6 +15541,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether silent mode should allow vibration feedback. This is used internally in AudioService and the Sound settings activity to coordinate decoupling of vibrate and silent modes. This setting will likely be removed in a future release with support for audio/vibe feedback profiles. Not used anymore. On devices with vibrator, the user explicitly selects silent or vibrate mode. Kept for use by legacy database upgrade code in DatabaseHelper."
 },
 {
@@ -11911,6 +15554,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If 1, redirects the system vibrator to all currently attached input devices that support vibration. If there are no such input devices, then the system vibrator is used instead. If 0, does not register the system vibrator. This setting is mainly intended to provide a compatibility mechanism for applications that only know about the system vibrator and do not use the input device vibrator API."
 },
 {
@@ -11919,6 +15566,10 @@
 "const":"VIBRATE_ON",
 "since":21,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether vibrate is on for different events. This is used internally, changing this value will not change the vibrate. See AudioManager."
 },
 {
@@ -11929,6 +15580,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Replaced by using android.os.VibrationAttributes#USAGE_RINGTONE on vibrations for incoming calls. User settings are applied automatically by the service and should not be applied by individual apps.",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether the phone vibrates when it is ringing due to an incoming call. This will be used by Phone and Setting apps; it shouldn't affect other apps. The value is boolean (1 or 0). Note: this is not same as \"vibrate on ring\", which had been available until ICS. It was about AudioManager's setting and thus affected all the applications which relied on the setting, while this is purely about the vibration setting for incoming calls."
 },
 {
@@ -11979,6 +15634,20 @@
 "since":21,
 "removedAfter":23,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"opts":[
+[
+"0",
+"Not muted"
+],
+[
+"1",
+"Mute"
+]
+],
+"src":"description"
+},
 "desc":"Master volume mute (int 1 = mute, 0 = not muted)."
 },
 {
@@ -12037,6 +15706,10 @@
 "const":"WEAR_ACCESSIBILITY_GESTURE_ENABLED",
 "since":33,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If the triple press gesture for toggling accessibility is enabled. Set to 1 for true and 0 for false. This setting is used only internally."
 },
 {
@@ -12045,6 +15718,10 @@
 "const":"WEAR_ACCESSIBILITY_GESTURE_ENABLED_DURING_OOBE",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If the triple press gesture for toggling accessibility is enabled during OOBE. Set to 1 for true and 0 for false. This setting is used only internally."
 },
 {
@@ -12053,6 +15730,10 @@
 "const":"WEAR_TTS_PREWARM_ENABLED",
 "since":35,
 "hidden":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"If the text-to-speech pre-warm is enabled. Set to 1 for true and 0 for false. This setting is used only internally."
 },
 {
@@ -12122,6 +15803,10 @@
 "readable":true,
 "deprecated":true,
 "deprecatedNote":"Use WifiManager instead",
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Whether to use static IP and other static network attributes. Set to 1 for true and 0 for false."
 },
 {
@@ -12131,6 +15816,10 @@
 "since":21,
 "hidden":true,
 "readable":true,
+"ctl":{
+"t":"bool",
+"src":"validator"
+},
 "desc":"Log raw orientation data from com.android.server.policy.WindowOrientationListener for use with the orientationplot.py tool. 0 = no 1 = yes"
 }
 ]

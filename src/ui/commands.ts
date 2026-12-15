@@ -172,18 +172,19 @@ register('file.exportAdbChanges', {
 
 register('file.options', async () => {
   const w = await app.device.watch();
-  const r = await form<{ background: boolean; notifyValues: boolean; autoUpdate: boolean; useShell: boolean; descriptions: boolean }>('Options', [
+  const r = await form<{ background: boolean; notifyValues: boolean; autoUpdate: boolean; useShell: boolean; descriptions: boolean; inline: boolean }>('Options', [
     { key: 'background', label: 'Check for new settings in the background', type: 'checkbox', value: w.background, help: 'After every restart, after Android updates and once a day.' },
     { key: 'notifyValues', label: 'Notify when a favorite setting changes', type: 'checkbox', value: w.notifyValues },
     { key: 'autoUpdate', label: 'Check GitHub for app and catalog updates once a day', type: 'checkbox', value: w.autoUpdate },
     { key: 'useShell', label: 'Use Shizuku when it is running', type: 'checkbox', value: app.info.access.useShell },
     { key: 'descriptions', label: 'Show descriptions in the list', type: 'checkbox', value: app.view.descriptions },
+    { key: 'inline', label: 'Show switches and drop-downs in the list', type: 'checkbox', value: app.view.inline },
   ]);
   if (!r) return;
   await app.device.setWatchOptions({ background: r.background, notifyValues: r.notifyValues, autoUpdate: r.autoUpdate });
   await app.device.setUseShell(r.useShell);
   if ((r.background || r.notifyValues || r.autoUpdate) && app.device.native) await app.device.requestNotifications();
-  app.setView({ descriptions: r.descriptions });
+  app.setView({ descriptions: r.descriptions, inline: r.inline });
   await app.refresh();
 });
 
@@ -525,6 +526,7 @@ register('ai.stop', { enabled: () => !!ai.controller, run: () => ai.stop() });
 
 // ------------------------------------------------------------------------------------------ view and help
 
+register('view.inlineControls', { checked: () => app.view.inline, run: () => app.setView({ inline: !app.view.inline }) });
 register('view.descriptions', { checked: () => app.view.descriptions, run: () => app.setView({ descriptions: !app.view.descriptions }) });
 register('view.menuBar', { checked: () => getMenusMode() !== 'ribbon', run: () => setMenusMode(getMenusMode() === 'ribbon' ? 'both' : 'ribbon') });
 register('view.commandSearch', () => openSearch());

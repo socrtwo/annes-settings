@@ -7,6 +7,9 @@ This product includes data derived from the Android Open Source Project:
   Copyright (C) The Android Open Source Project.
   Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
   The descriptions were reformatted (comment markup removed); their wording is unchanged.
+  Allowed values and ranges ("ctl") are derived from
+  frameworks/base/packages/SettingsProvider/src/android/provider/settings/validators/*.java,
+  also Apache License 2.0.
 
 The Android app uses:
   Shizuku API and provider (dev.rikka.shizuku) — Apache License 2.0

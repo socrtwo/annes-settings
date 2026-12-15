@@ -318,12 +318,12 @@
           "commands": [
             {
               "id": "home.edit",
-              "label": "Edit Value…",
+              "label": "Edit Raw Value…",
               "shortcut": "Enter",
               "origins": [
-                "SUITE"
+                "ADB"
               ],
-              "notes": "checks the value against the key's known type before writing",
+              "notes": "type any value, bypassing the setting's control; checked against the key's kind before writing",
               "inTabs": true
             },
             {
@@ -776,6 +776,16 @@
                 "NEW"
               ],
               "notes": "a line of description under each key",
+              "inTabs": true
+            },
+            {
+              "id": "view.inlineControls",
+              "label": "Controls in List",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "switches and drop-downs right in the list, so common settings change with one tap",
               "inTabs": true
             },
             {

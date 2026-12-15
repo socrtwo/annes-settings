@@ -152,3 +152,51 @@ pre, .pre { white-space: pre-wrap; overflow-wrap: anywhere; } pre.copyable { bac
   .dialog { width: 96vw; max-height: 92vh; }
   #toasts { left: 12px; right: 12px; }
 }
+
+/* controls */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+section.change { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); }
+section.change h3 { margin: 0 0 8px; font-size: 14px; }
+.ctl-src { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+.ctl-msg { color: #b3261e; font-size: 13px; min-height: 0; }
+.access-note { font-size: 13px; background: #fff4e0; color: #5a3600; padding: 6px 8px; border-radius: 4px; }
+:root[data-theme='dark'] .access-note { background: #3a2a0a; color: #ffd28a; }
+.small { font-size: 12px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; position: relative; min-height: 32px; }
+.switch input { position: absolute; opacity: 0; width: 52px; height: 32px; margin: 0; cursor: pointer; }
+.switch .track { width: 52px; height: 32px; border-radius: 16px; background: #8b9496; position: relative; transition: background .15s; flex-shrink: 0; }
+.switch .thumb { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .15s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track .thumb { left: 24px; }
+.switch input:indeterminate + .track { background: #c48a00; }
+.switch input:indeterminate + .track .thumb { left: 14px; }
+.switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+.switch input:disabled + .track { opacity: .45; }
+.switch.small input, .switch.small .track { width: 40px; height: 24px; }
+.switch.small .thumb { width: 18px; height: 18px; top: 3px; left: 3px; }
+.switch.small input:checked + .track .thumb { left: 19px; }
+.switch-text { font-weight: 600; }
+fieldset.radios, fieldset.checks { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+label.radio, label.check { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-radius: 6px; cursor: pointer; min-height: 36px; }
+label.radio:hover, label.check:hover { background: var(--sel); }
+label.radio input, label.check input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+.ctl-select { font-size: 15px; padding: 6px 8px; max-width: 100%; }
+.ctl-select.compact { font-size: 13px; padding: 2px 4px; max-width: 46%; }
+.slider-row { display: flex; align-items: center; gap: 10px; }
+.slider input[type=range] { flex: 1; accent-color: var(--accent); height: 32px; min-width: 0; }
+.ctl-out { font-weight: 600; min-width: 64px; }
+.ctl-num { width: 110px; font-size: 15px; padding: 5px 6px; }
+.stepper { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.stepper > button { min-width: 40px; min-height: 36px; font-size: 18px; }
+.stepper > button.primary { font-size: 14px; }
+.stepper.grow input[type=text], .stepper.grow textarea { flex: 1; min-width: 0; font-family: ui-monospace, Menlo, monospace; font-size: 14px; padding: 6px; }
+.stepper input[type=color] { width: 44px; height: 36px; padding: 0; border: 1px solid var(--line); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.preset { border-radius: 16px; padding: 5px 12px; min-height: 34px; }
+.preset.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+ul.chiplist { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-direction: column; gap: 4px; }
+li.chipitem { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+li.chipitem .mono { flex: 1; overflow-wrap: anywhere; font-size: 12.5px; }
+li.chipitem button { min-width: 32px; min-height: 30px; }
+.row-main > .switch, .row-main > select { flex-shrink: 0; }
+@media (max-width: 760px) { .ctl-select.compact { max-width: 52%; } }

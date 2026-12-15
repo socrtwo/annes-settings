@@ -14,7 +14,20 @@ export interface CatalogKey {
   deprecated?: boolean;
   systemApi?: boolean;
   deprecatedNote?: string;
+  /** value rules: from Android's SettingsProvider validators, or labels from constants or the description */
+  ctl?: CatalogControl;
   desc?: string;
+}
+
+export interface CatalogControl {
+  t: 'bool' | 'enum' | 'int' | 'float' | 'multi' | 'list' | 'text' | 'uri' | 'component' | 'package' | 'ip' | 'locale' | 'json';
+  min?: number;
+  max?: number;
+  unit?: string;
+  sep?: string;
+  item?: string;
+  opts?: [string, string | null][];
+  src?: 'validator' | 'constants' | 'description';
 }
 
 export interface Catalog {

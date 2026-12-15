@@ -34,14 +34,25 @@ RELEASES = [
     (33, 'android-13.0.0_r1', '13'), (34, 'android-14.0.0_r1', '14'), (35, 'android-15.0.0_r1', '15'),
     (36, 'android-16.0.0_r1', '16'),
 ]
+# Android 10+ keeps the rules each settings value must satisfy in SettingsProvider's validators; the
+# newest release's validators describe the controls (switch, range, list of values...) for each key.
+VALIDATOR_URL = 'https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/{tag}/packages/SettingsProvider/src/android/provider/settings/validators/{name}.java'
+VALIDATOR_FILES = ['SettingsValidators', 'SystemSettingsValidators', 'SecureSettingsValidators', 'GlobalSettingsValidators']
 NAMESPACES = {'System': 'system', 'Secure': 'secure', 'Global': 'global'}
 NOT_KEYS = re.compile(r'^(ACTION_|EXTRA_|AUTHORITY|CALL_METHOD|CONTENT_|SYS_PROP|ZEN_MODE_CONFIG_|NAME_EQ_|_ID$)')
 KEY_VALUE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:\-]*$')
 
 
-def fetch(tag, offline):
+def fetch(tag, offline, name=None):
     os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, tag + '.java')
+    path = os.path.join(CACHE, tag + ('-' + name if name else '') + '.java')
+    if name:
+        if not os.path.exists(path):
+            if offline:
+                sys.exit(f'missing cached validator {name} for {tag} (run without --offline)')
+            with urllib.request.urlopen(VALIDATOR_URL.format(tag=tag, name=name), timeout=60) as r:
+                open(path, 'wb').write(r.read())
+        return open(path, encoding='utf-8', errors='replace').read()
     if not os.path.exists(path):
         if offline:
             sys.exit(f'missing cached source for {tag} (run without --offline)')
@@ -117,6 +128,136 @@ def clean_doc(doc):
     return re.sub(r'\s+', ' ', body).strip(), (re.sub(r'\s+', ' ', deprecated.group(1)).strip() if deprecated else None), ('@hide' in text)
 
 
+INT_DECL = re.compile(r'public\s+static\s+final\s+int\s+(\w+)\s*=\s*([^;]+);')
+
+
+def int_constants(src):
+    """All int constants in Settings.java (name -> int), aliases resolved."""
+    raw = {m.group(1): m.group(2).strip() for m in INT_DECL.finditer(src)}
+    out = {}
+    def val(name, depth=0):
+        if name in out: return out[name]
+        e = raw.get(name)
+        if e is None or depth > 5: return None
+        e = re.sub(r'(?<=\d)[lL]$', '', e)
+        try:
+            v = int(e, 0)
+        except ValueError:
+            v = val(e.split('.')[-1], depth + 1) if re.fullmatch(r'[\w.]+', e) else None
+        if v is not None: out[name] = v
+        return v
+    for n in raw: val(n)
+    return out
+
+
+def labels_for(const, ints, key_consts=()):
+    """Value labels from constants named <KEY>_<SUFFIX> (LOCATION_MODE_OFF = 0 -> "Off").
+    Constants of a longer key (SCREEN_BRIGHTNESS_MODE_* for SCREEN_BRIGHTNESS) are skipped."""
+    longer = [k for k in key_consts if k != const and k.startswith(const + '_')]
+    opts = {}
+    for n, v in ints.items():
+        if n.startswith(const + '_') and n != const and not any(n == k or n.startswith(k + '_') for k in longer):
+            label = n[len(const) + 1:].replace('_', ' ').capitalize()
+            opts.setdefault(str(v), label)  # the first name for a value wins (aliases like _ON come later)
+    return opts if len(opts) >= 2 else {}
+
+
+DESC_OPT = re.compile(r'(?:^|[\s(,;:])(-?\d{1,4})\s*(?:=|==|:|means|for|-\s)\s*([A-Za-z][A-Za-z /-]{1,28}?)(?=[,;.)]|\s+(?:-?\d{1,4}\s*(?:=|==|:|means|for|-\s))|\s+and\b|\s+or\b|$)')
+
+
+def labels_from_desc(desc):
+    """Value labels from descriptions such as "0 = off, 1 = on, 2 = automatic"."""
+    opts = {}
+    for m in DESC_OPT.finditer(desc or ''):
+        opts.setdefault(m.group(1), m.group(2).strip().rstrip(' -').capitalize())
+    return opts if len(opts) >= 2 else {}
+
+
+def parse_validators(texts, ints):
+    """(table, CONSTANT) -> control description, from the SettingsProvider validators."""
+    src = ' '.join(re.sub(r'//[^\n]*', '', t) for t in texts)
+    flat = re.sub(r'\s+', ' ', src)
+    # named validators: FOO_VALIDATOR = new InclusiveIntegerRangeValidator(0, 3); and local variables
+    named = {m.group(1): m.group(2) for m in re.finditer(r'(?:Validator|final [\w<>]+) (\w+) = ([^;]+);', flat)}
+    floats = {m.group(1): m.group(2) for m in re.finditer(r'(?:float|int) (\w+) = (-?[\d.]+)f?;', flat)}
+
+    def num(x):
+        x = x.strip().rstrip('fFlL')
+        x = floats.get(x, x)
+        try:
+            return int(x, 0) if re.fullmatch(r'-?(0x[\da-fA-F]+|\d+)', x) else float(x)
+        except ValueError:
+            v = ints.get(x.split('.')[-1])
+            return v
+
+    def strings(arr):
+        out = []
+        for item in re.findall(r'"([^"]*)"|String\.valueOf\(\s*([\w.]+)\s*\)|Integer\.toString\(\s*([\w.]+)\s*\)', arr):
+            if item[0] != '' or (not item[1] and not item[2]):
+                out.append(item[0])
+            else:
+                v = ints.get((item[1] or item[2]).split('.')[-1])
+                if v is None:
+                    return None
+                out.append(str(v))
+        return out
+
+    def control(expr, depth=0):
+        expr = expr.strip()
+        if depth > 3: return None
+        if expr in named and not expr.startswith('new '):
+            return control(named[expr], depth + 1)
+        simple = {
+            'BOOLEAN_VALIDATOR': {'t': 'bool'}, 'ANY_STRING_VALIDATOR': {'t': 'text'},
+            'NON_NEGATIVE_INTEGER_VALIDATOR': {'t': 'int', 'min': 0}, 'ANY_INTEGER_VALIDATOR': {'t': 'int'},
+            'NONE_NEGATIVE_LONG_VALIDATOR': {'t': 'int', 'min': 0}, 'ANY_LONG_VALIDATOR': {'t': 'int'},
+            'PERCENTAGE_INTEGER_VALIDATOR': {'t': 'int', 'min': 0, 'max': 100, 'unit': '%'},
+            'VIBRATION_INTENSITY_VALIDATOR': {'t': 'enum', 'opts': [['0', 'Off'], ['1', 'Low'], ['2', 'Medium'], ['3', 'High']]},
+            'NON_NEGATIVE_FLOAT_VALIDATOR': {'t': 'float', 'min': 0}, 'URI_VALIDATOR': {'t': 'uri'},
+            'COMPONENT_NAME_VALIDATOR': {'t': 'component'}, 'NULLABLE_COMPONENT_NAME_VALIDATOR': {'t': 'component'},
+            'PACKAGE_NAME_VALIDATOR': {'t': 'package'}, 'LENIENT_IP_ADDRESS_VALIDATOR': {'t': 'ip'},
+            'LOCALE_VALIDATOR': {'t': 'locale'}, 'LOCALE_LOOSE_VALIDATOR': {'t': 'locale'}, 'JSON_OBJECT_VALIDATOR': {'t': 'json'},
+            'COLON_SEPARATED_COMPONENT_LIST_VALIDATOR': {'t': 'list', 'item': 'component', 'sep': ':'},
+            'COLON_SEPARATED_PACKAGE_LIST_VALIDATOR': {'t': 'list', 'item': 'package', 'sep': ':'},
+            'COMMA_SEPARATED_COMPONENT_LIST_VALIDATOR': {'t': 'list', 'item': 'component', 'sep': ','},
+            'ACCESSIBILITY_SHORTCUT_TARGET_LIST_VALIDATOR': {'t': 'list', 'item': 'component', 'sep': ':'},
+            'AUTOFILL_SERVICE_VALIDATOR': {'t': 'component'}, 'CREDENTIAL_SERVICE_VALIDATOR': {'t': 'list', 'item': 'component', 'sep': ':'},
+            'TILE_LIST_VALIDATOR': {'t': 'list', 'item': 'component', 'sep': ','}, 'TTS_LIST_VALIDATOR': {'t': 'list', 'item': 'text', 'sep': ','},
+        }
+        if expr in simple: return dict(simple[expr])
+        m = re.match(r'new InclusiveIntegerRangeValidator\(\s*([^,]+),\s*([^)]+)\)', expr)
+        if m:
+            a, b = num(m.group(1)), num(m.group(2))
+            return {'t': 'int', 'min': a, 'max': b} if a is not None and b is not None else {'t': 'int'}
+        m = re.match(r'new InclusiveFloatRangeValidator\(\s*([^,]+),\s*([^)]+)\)', expr)
+        if m:
+            a, b = num(m.group(1)), num(m.group(2))
+            return {'t': 'float', 'min': a, 'max': b} if a is not None and b is not None else {'t': 'float'}
+        m = re.match(r'new DiscreteValueValidator\(\s*new String\s*\[\s*\]\s*\{(.*)\}\s*\)', expr)
+        if m:
+            vals = strings(m.group(1))
+            if vals is None: return None  # values defined outside Settings.java; decided at run time
+            if sorted(vals) == ['0', '1']: return {'t': 'bool'}
+            return {'t': 'enum', 'opts': [[v, None] for v in vals]}
+        m = re.match(r'new DiscreteValueIntegerListValidator\(\s*"([^"]*)"\s*,\s*(\w+)', expr)
+        if m:
+            arr = re.search(re.escape(m.group(2)) + r' = (?:new int\[\] )?\{([^}]*)\}', flat)
+            vals = [str(num(x)) for x in arr.group(1).split(',') if x.strip()] if arr else None
+            return {'t': 'multi', 'sep': m.group(1), 'opts': [[v, None] for v in vals]} if vals and 'None' not in vals else None
+        m = re.match(r'new PackageNameListValidator\(\s*"([^"]*)"', expr)
+        if m: return {'t': 'list', 'item': 'package', 'sep': m.group(1)}
+        if expr.startswith('new ComponentNameListValidator'):
+            m = re.search(r'"([^"]*)"', expr)
+            return {'t': 'list', 'item': 'component', 'sep': m.group(1) if m else ':'}
+        return None
+
+    out = {}
+    for m in re.finditer(r'VALIDATORS\.put\(\s*(System|Secure|Global)\.(\w+)\s*,\s*(.*?)\);(?=\s*(?:VALIDATORS|}|//|\w+ \w+ =|$|[A-Za-z]))', flat):
+        c = control(m.group(3))
+        if c: out[(NAMESPACES[m.group(1)], m.group(2))] = c
+    return out
+
+
 def parse(src):
     masked = mask(src)
     result = {}
@@ -168,7 +309,11 @@ def build(offline):
             last[k] = api
             catalog[k] = e  # the newest declaration wins (descriptions improve over time)
     latest = RELEASES[-1][0]
+    newest_src = fetch(RELEASES[-1][1], offline)
+    ints = int_constants(newest_src)
+    validators = parse_validators([fetch(RELEASES[-1][1], offline, n) for n in VALIDATOR_FILES], ints)
     keys = []
+    key_consts = {e['const'] for e in catalog.values()}
     for k in sorted(catalog, key=lambda k: (k[0], k[1])):
         e = dict(catalog[k])
         e['since'] = first[k]
@@ -176,10 +321,29 @@ def build(offline):
             e['removedAfter'] = last[k]
         if not e['hidden']:
             e['readable'] = True  # public SDK keys are always readable
-        keys.append({x: e[x] for x in ['ns', 'key', 'const', 'since', 'removedAfter', 'hidden', 'readable', 'deprecated', 'systemApi', 'deprecatedNote', 'desc'] if x in e and e[x] not in (False, None, '')})
+        ctl = validators.get((e['ns'], e['const']))
+        const_labels = labels_for(e['const'], ints, key_consts)
+        labels = const_labels or labels_from_desc(e.get('desc'))
+        if ctl:
+            if ctl['t'] == 'enum' or ctl['t'] == 'multi':
+                ctl['opts'] = [[v, l or labels.get(v)] for v, l in ctl['opts']]
+            elif ctl['t'] == 'int' and labels and 'max' in ctl and ctl['max'] - ctl.get('min', 0) <= 12 \
+                    and all(str(v) in labels for v in range(ctl.get('min', 0), ctl['max'] + 1)):
+                ctl = {'t': 'enum', 'opts': [[str(v), labels[str(v)]] for v in range(ctl.get('min', 0), ctl['max'] + 1)]}
+            ctl['src'] = 'validator'
+            e['ctl'] = ctl
+        elif labels:
+            e['ctl'] = {'t': 'enum', 'opts': [[v, l] for v, l in sorted(labels.items(), key=lambda x: int(x[0]))], 'src': 'constants' if const_labels else 'description'}
+        c = e.get('ctl')
+        if c and c['t'] == 'enum' and sorted(o[0] for o in c['opts']) == ['0', '1']:
+            c['t'] = 'bool'  # a two-way 0/1 choice is a switch; its labels are kept for the switch text
+        if c and c['t'] == 'bool' and 'opts' in c and all(l is None for _, l in c['opts']):
+            del c['opts']
+        keys.append({x: e[x] for x in ['ns', 'key', 'const', 'since', 'removedAfter', 'hidden', 'readable', 'deprecated', 'systemApi', 'deprecatedNote', 'ctl', 'desc'] if x in e and e[x] not in (False, None, '')})
     return {
         'format': 'annes-settings-catalog',
-        'version': 1,
+        'version': 2,
+        'controls': 'ctl: value rules from SettingsProvider validators (src "validator"), or value labels from Settings.java constants or descriptions',
         'latestApi': latest,
         'releases': [{'api': api, 'tag': tag, 'android': v} for api, tag, v in RELEASES],
         'source': 'Android Open Source Project, frameworks/base/core/java/android/provider/Settings.java (Apache License 2.0)',

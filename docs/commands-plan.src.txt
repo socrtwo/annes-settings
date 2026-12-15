@@ -53,7 +53,7 @@ Favorites | home.showFavorites | | NEW |
 Changed by Me | home.showChanged | | NEW | keys changed from Anne's Settings, with their earlier values
 
 ## Setting
-Edit Value… | home.edit | Enter | SUITE | checks the value against the key's known type before writing
+Edit Raw Value… | home.edit | Enter | ADB | type any value, bypassing the setting's control; checked against the key's kind before writing
 Add Key… | home.addKey | Ctrl+N | ADB | creates a key in a table (settings put); needs shell access for most keys
 Delete Key… | home.deleteKey | Delete | ADB | removes a key (settings delete); needs shell access
 Revert to Earlier Value | home.revert | Ctrl+Z | NEW | puts back the value from before your last change to this key
@@ -122,6 +122,7 @@ Several AIs at Once | ai.ensembleMode | | SUITE | ask more than one provider and
 
 ## Show
 Descriptions in List | view.descriptions | | NEW | a line of description under each key
+Controls in List | view.inlineControls | | NEW | switches and drop-downs right in the list, so common settings change with one tap
 Menu Bar | view.menuBar | Alt+M | SUITE | classic menu bar with one menu per tab
 Command Search | view.commandSearch | Alt+Q | SUITE | find any command by name
 

@@ -3,7 +3,9 @@ import type { Catalog, Change, DeviceInfo, Entry, ReadMethod, Table, WatchState 
 import { TABLES, TABLE_NAMES, entryId } from '../core/types';
 import { applyFilter, type Filter, type Show } from '../core/filter';
 import { mergeEntries, probeKeys, sinceLabel, androidName } from '../core/catalog';
-import { kindOf } from '../core/values';
+import { controlFor, displayValue, validate } from '../core/controls';
+import { renderControl, renderInline } from './controls';
+import { toast } from './dialogs';
 import type { Device } from '../platform';
 import { h, clear, icon } from './dom';
 import { renderShell } from './shell';
@@ -36,7 +38,7 @@ class App {
   unreadableCount = 0;
   favorites = new Set<string>(load<string[]>(FAV_KEY, []));
   changes: Change[] = load<Change[]>(CHANGES_KEY, []);
-  view = load(OPTS_KEY, { descriptions: true, ns: 'all' as Table | 'all', show: 'all' as Show });
+  view = { descriptions: true, ns: 'all' as Table | 'all', show: 'all' as Show, inline: true, ...load(OPTS_KEY, {}) };
   query = '';
   selected: string | null = null;
   watch: WatchState | null = null;
@@ -110,6 +112,34 @@ class App {
     this.entries.sort((a, b) => TABLES.indexOf(a.ns) - TABLES.indexOf(b.ns) || a.key.localeCompare(b.key));
     this.render();
     return r;
+  }
+
+  /** Writes a value chosen in a control: checks it, writes it, reports what Android kept. */
+  async setValue(e: Entry, value: string | null) {
+    if (value === (e.present ? e.value : null)) return;
+    const problem = value === null ? null : validate(controlFor(e), value);
+    if (problem) { toast(problem); return; }
+    try {
+      const r = await this.write(e.ns, e.key, value);
+      const c = controlFor({ ...e, value: r.after, present: r.after !== null });
+      if (r.after !== value && !(r.after !== null && value !== null && +r.after === +value)) toast(`Android kept ${r.after ?? 'nothing'} for ${e.key}`);
+      else toast(`${e.key}: ${displayValue({ ...e, value: r.after, present: true }, c)}`);
+    } catch (err) {
+      toast((err as Error).message ?? String(err), 7000);
+      this.render(); // put the control back to the real value
+    }
+  }
+
+  /** What stands between the user and changing this key, or null. */
+  accessNote(e: Entry): string | null {
+    const a = this.info?.access;
+    if (!a || !this.device?.native) return null;
+    if (a.shizukuGranted && a.useShell) return null;
+    if (e.ns === 'system') {
+      if (e.cat?.hidden || !e.cat) return 'Android lets apps change only public System keys. Use Shizuku to change this one.';
+      return a.writeSystem ? null : 'Allow "Modify system settings" to change System keys.';
+    }
+    return a.writeSecure ? null : `Changing ${e.ns === 'secure' ? 'Secure' : 'Global'} keys needs a one-time grant with ADB or Shizuku.`;
   }
 
   lastChange(id: string): Change | undefined {
@@ -205,7 +235,9 @@ class App {
       role: 'option', 'aria-selected': id === this.selected ? 'true' : 'false', class: `row${id === this.selected ? ' sel' : ''}${e.present ? '' : ' absent'}`,
       dataset: { id }, onclick: () => this.select(id), ondblclick: () => run('home.edit'),
     },
-      h('div.row-main', h('span.key', e.key), h('span.value', e.unreadable ? '' : e.present ? (e.value ?? 'null') : '')),
+      h('div.row-main', h('span.key', e.key),
+        (this.view.inline ? renderInline(e, (v) => this.setValue(e, v)) : null)
+          ?? h('span.value', e.unreadable ? '' : e.present ? displayValue(e) : '')),
       h('div.row-badges', this.badges(e)),
       this.view.descriptions && e.cat?.desc ? h('div.desc', e.cat.desc) : null,
     );
@@ -242,7 +274,7 @@ class App {
       return;
     }
     const last = this.lastChange(entryId(e));
-    const kind = kindOf(e);
+    const note = this.accessNote(e);
     const btn = (id: string, label: string, ic: string) => h('button', { onclick: () => run(id) }, icon(ic), label);
     el.append(
       h('div.pane-head', h('button.back', { onclick: () => this.select(null), 'aria-label': 'Back to the list' }, icon('arrow_back')), h('strong', 'Setting')),
@@ -252,16 +284,20 @@ class App {
         h('dl.facts',
           h('dt', 'Table'), h('dd', `Settings.${TABLE_NAMES[e.ns]}`),
           e.cat ? [h('dt', 'Constant'), h('dd', h('code', `Settings.${TABLE_NAMES[e.ns]}.${e.cat.const}`))] : null,
-          h('dt', 'Value'), h('dd.value-big', e.unreadable ? 'Not readable by apps on this Android version' : e.present ? (e.value === null ? 'null' : e.value === '' ? '(empty)' : e.value) : 'Not set on this device'),
-          h('dt', 'Kind'), h('dd', { boolean: 'On/off (0 or 1)', integer: 'Whole number', float: 'Number', text: 'Text' }[kind]),
+          h('dt', 'Stored value'), h('dd.value-big', e.unreadable ? 'Not readable by apps on this Android version' : e.present ? (e.value === null ? 'null' : e.value === '' ? '(empty)' : e.value) : 'Not set on this device'),
           e.cat ? [h('dt', 'Added'), h('dd', sinceLabel(e.cat, this.catalog) + (e.cat.removedAfter ? `; last in Android ${androidName(e.cat.removedAfter, this.catalog)}` : ''))] : null,
           e.cat ? [h('dt', 'API status'), h('dd', e.cat.hidden ? `Hidden${e.cat.systemApi ? ' system API' : ''}${e.cat.readable ? ', readable by apps' : ', not readable by apps on Android 12+'}` : 'Public SDK')] : null,
           last ? [h('dt', 'Your last change'), h('dd', `${last.before ?? 'not set'} → ${last.after ?? 'deleted'} (${new Date(last.time).toLocaleString()})`)] : null,
         ),
+        e.unreadable ? null : h('section.change', { 'aria-label': 'Change this setting' },
+          h('h3', 'Change'),
+          note ? h('p.access-note', note, ' ', h('button.linkish', { onclick: () => run('access.status') }, 'How to allow it')) : null,
+          renderControl(e, (v) => this.setValue(e, v)),
+          !e.present && e.cat ? h('p.muted.small', 'Not set: Android uses its built-in default. Choosing a value creates the key.') : null),
         e.cat?.desc ? h('p.description', e.cat.desc) : h('p.description.muted', e.cat ? 'The Android source has no description for this key.' : 'This key is not in the Android source. It was added by the manufacturer, the carrier or an app; its meaning is not documented.'),
         e.cat?.deprecatedNote ? h('p.note', h('strong', 'Deprecated: '), e.cat.deprecatedNote) : null,
         h('div.actions',
-          btn('home.edit', 'Edit', 'edit'),
+          btn('home.edit', 'Raw Value', 'edit'),
           last ? btn('home.revert', 'Revert', 'undo') : null,
           btn('home.favorite', this.favorites.has(entryId(e)) ? 'Unfavorite' : 'Favorite', this.favorites.has(entryId(e)) ? 'star' : 'star_outline'),
           btn('home.copyAdb', 'Copy ADB', 'terminal'),

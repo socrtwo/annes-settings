@@ -41,20 +41,39 @@ try {
     await page.waitForSelector('.detail-key');
     await page.screenshot({ path: `test-results/${name}-details.png` });
 
-    // edit, then revert
-    await page.locator('.details button', { hasText: 'Edit' }).click();
-    await page.waitForSelector('.dialog input, .dialog select');
-    const input = page.locator('.dialog input[type=text]');
-    await input.fill('0.5');
-    await page.screenshot({ path: `test-results/${name}-edit.png` });
-    await page.locator('.dialog button.primary').click();
-    await page.waitForTimeout(150);
+    // change with the drop-down, then revert
+    await page.selectOption('section.change select', '0.5');
+    await page.waitForTimeout(200);
     const v = await page.locator('.value-big').textContent();
-    if (v !== '0.5') fail(`${name}: value after edit is ${v}`);
+    if (v !== '0.5') fail(`${name}: value after choosing 0.5× is ${v}`);
+    await page.screenshot({ path: `test-results/${name}-control.png` });
     await page.locator('.details button', { hasText: 'Revert' }).click();
     await page.waitForTimeout(150);
     const back = await page.locator('.value-big').textContent();
     if (back === '0.5') fail(`${name}: revert did not change the value`);
+    if (viewport.width < 760) await page.locator('.details .back').click();
+
+    // a switch right in the list
+    await page.fill('#find', 'auto_caps');
+    await page.waitForTimeout(150);
+    const row = page.locator('.row', { has: page.locator('.key', { hasText: /^auto_caps$/ }) });
+    const sw = row.locator('input[role=switch]');
+    const before = await sw.isChecked();
+    await row.locator('.switch').click();
+    await page.waitForTimeout(200);
+    if ((await sw.isChecked()) === before) fail(`${name}: the list switch did not change`);
+    await page.fill('#find', '');
+
+    // a slider in the details
+    await page.fill('#find', 'screen_brightness');
+    await page.waitForTimeout(150);
+    await page.locator('.row', { has: page.locator('.key', { hasText: /^screen_brightness$/ }) }).click();
+    await page.locator('section.change input[type=range]').fill('200');
+    await page.locator('section.change input[type=range]').dispatchEvent('change');
+    await page.waitForTimeout(200);
+    if ((await page.locator('.value-big').textContent()) !== '200') fail(`${name}: slider did not write 200`);
+    if (viewport.width < 760) await page.locator('.details .back').click();
+    await page.fill('#find', '');
 
     // command search finds and runs a command
     await page.keyboard.press('Escape');
@@ -64,7 +83,7 @@ try {
     await page.keyboard.press('Enter');
     await page.waitForTimeout(200);
     const changed = await page.locator('.row').count();
-    if (changed !== 1) fail(`${name}: Changed by Me shows ${changed} rows`);
+    if (changed !== 3) fail(`${name}: Changed by Me shows ${changed} rows`);
     await page.screenshot({ path: `test-results/${name}-changed.png` });
 
     if (errors.length) fail(`${name}: page errors: ${errors.join(' | ')}`);
