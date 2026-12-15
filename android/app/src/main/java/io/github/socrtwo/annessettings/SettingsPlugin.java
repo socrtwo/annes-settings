@@ -201,6 +201,23 @@ public class SettingsPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void getConfigSync(PluginCall call) {
+        async(call, c -> {
+            JSObject o = new JSObject();
+            o.put("mode", ShellClient.get(getContext()).granted() ? SettingsAccess.configSync(getContext()) : "unknown");
+            c.resolve(o);
+        });
+    }
+
+    @PluginMethod
+    public void setConfigSync(PluginCall call) {
+        async(call, c -> {
+            SettingsAccess.setConfigSync(getContext(), c.getString("mode", "none"));
+            c.resolve();
+        });
+    }
+
+    @PluginMethod
     public void setUseShell(PluginCall call) {
         Watcher.prefs(getContext()).edit().putBoolean("useShell", call.getBoolean("value", true)).apply();
         call.resolve();

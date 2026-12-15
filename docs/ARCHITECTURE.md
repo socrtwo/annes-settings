@@ -47,6 +47,14 @@ Results accumulate in `files/pending.json` until *Accept as Baseline*. A notific
 
 Fields per key: `since` (first API level that declares it), `removedAfter` (last one, if removed), `hidden`, `readable`, `systemApi`, `deprecated`, `deprecatedNote`, `desc`. The *Catalog* workflow rebuilds it weekly; the app prefers whichever of the packaged and downloaded catalogs covers the newer Android version.
 
+## Device config flags
+
+The fourth table, `config`, holds `namespace/flag` keys. Only the shell can reach it: `device_config list`, `get`, `put` and `delete` through Shizuku. `device_config set_sync_disabled_for_tests persistent` (*Keep my flag changes*) stops server updates from overwriting changes. Flags are not part of the new-settings watch, because Google changes them constantly.
+
+## Names, categories and explanations
+
+`src/core/friendly.ts` gives each key a plain name (hand-written for well-known keys, otherwise built from the key with acronyms spelled out), a category (ordered keyword rules over the key, like the sections of Android's Settings app), a priority (hand-written, then public, hidden, undocumented) and an explanation: hand-written text, Android's description without value tables and trimmed to two sentences, or a sentence inferred from the name and the control.
+
 ## Controls
 
 `src/core/controls.ts` picks one control per key, strongest source first:

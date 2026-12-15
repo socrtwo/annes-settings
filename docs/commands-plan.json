@@ -149,6 +149,41 @@
       "description": "Browse, search, read and change settings",
       "groups": [
         {
+          "name": "Go",
+          "commands": [
+            {
+              "id": "home.home",
+              "label": "Settings Home",
+              "shortcut": "Alt+Home",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "categories like Android's Settings app: Network & internet, Display, Sound, Battery…",
+              "inTabs": true
+            },
+            {
+              "id": "home.allKeys",
+              "label": "All Keys",
+              "shortcut": "",
+              "origins": [
+                "NEW"
+              ],
+              "notes": "every raw key in every table, with filters",
+              "inTabs": true
+            },
+            {
+              "id": "home.back",
+              "label": "Back",
+              "shortcut": "Alt+Left",
+              "origins": [
+                "SUITE"
+              ],
+              "notes": "",
+              "inTabs": true
+            }
+          ]
+        },
+        {
           "name": "Tables",
           "commands": [
             {
@@ -189,6 +224,16 @@
                 "AOSP"
               ],
               "notes": "Settings.Global: device-wide settings shared by all users",
+              "inTabs": true
+            },
+            {
+              "id": "home.nsConfig",
+              "label": "Device Config Flags",
+              "shortcut": "Ctrl+4",
+              "origins": [
+                "SHZ"
+              ],
+              "notes": "feature flags (device_config), which only the shell can read or change",
               "inTabs": true
             }
           ]
@@ -517,12 +562,12 @@
           "commands": [
             {
               "id": "access.status",
-              "label": "Access Status",
+              "label": "Access and Options",
               "shortcut": "",
               "origins": [
                 "NEW"
               ],
-              "notes": "read and write access for each table and which method is in use",
+              "notes": "a settings page: Shizuku, permissions, notifications, background checks, list options",
               "inTabs": true
             },
             {
@@ -579,6 +624,16 @@
                 "NEW"
               ],
               "notes": "grants WRITE_SECURE_SETTINGS to the app once, through Shizuku, so writing works without Shizuku later",
+              "inTabs": true
+            },
+            {
+              "id": "access.keepFlags",
+              "label": "Keep My Flag Changes",
+              "shortcut": "",
+              "origins": [
+                "SHZ"
+              ],
+              "notes": "stops Google's servers from overwriting device config flags you changed (device_config set_sync_disabled_for_tests persistent)",
               "inTabs": true
             }
           ]

@@ -1,5 +1,5 @@
 import type { Catalog, CatalogKey, Entry, Listing, Table } from './types';
-import { TABLES } from './types';
+import { ALL_TABLES } from './types';
 
 /** Android version names by API level, from the catalog's release list plus a fallback table. */
 const NAMES: Record<number, string> = { 21: '5.0', 22: '5.1', 23: '6', 24: '7.0', 25: '7.1', 26: '8.0', 27: '8.1', 28: '9', 29: '10', 30: '11', 31: '12', 32: '12L', 33: '13', 34: '14', 35: '15', 36: '16' };
@@ -52,5 +52,5 @@ export function mergeEntries(listings: Listing[], cat: Catalog | null, sdk: numb
     if (k.since > sdk) continue; // documented only for a newer Android
     out.set(`${k.ns}/${k.key}`, { ns: k.ns, key: k.key, value: null, present: false, unreadable: false, cat: k });
   }
-  return [...out.values()].sort((a, b) => TABLES.indexOf(a.ns) - TABLES.indexOf(b.ns) || a.key.localeCompare(b.key));
+  return [...out.values()].sort((a, b) => ALL_TABLES.indexOf(a.ns) - ALL_TABLES.indexOf(b.ns) || a.key.localeCompare(b.key));
 }

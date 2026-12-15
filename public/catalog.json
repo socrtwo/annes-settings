@@ -86,7 +86,7 @@
 }
 ],
 "source":"Android Open Source Project, frameworks/base/core/java/android/provider/Settings.java (Apache License 2.0)",
-"count":1363,
+"count":1354,
 "keys":[
 {
 "ns":"global",
@@ -985,14 +985,6 @@
 },
 {
 "ns":"global",
-"key":"bluetooth",
-"const":"RADIO_BLUETOOTH",
-"since":21,
-"readable":true,
-"desc":"Constant for use in AIRPLANE_MODE_RADIOS or SATELLITE_MODE_RADIOS to specify Bluetooth radio."
-},
-{
-"ns":"global",
 "key":"bluetooth_a2dp_optional_codecs_enabled_",
 "const":"BLUETOOTH_A2DP_OPTIONAL_CODECS_ENABLED_PREFIX",
 "since":26,
@@ -1348,14 +1340,6 @@
 "hidden":true,
 "readable":true,
 "desc":"CDMA Cell Broadcast SMS 0 = CDMA Cell Broadcast SMS disabled 1 = CDMA Cell Broadcast SMS enabled"
-},
-{
-"ns":"global",
-"key":"cell",
-"const":"RADIO_CELL",
-"since":21,
-"readable":true,
-"desc":"Constant for use in AIRPLANE_MODE_RADIOS to specify Cellular radio."
 },
 {
 "ns":"global",
@@ -4564,14 +4548,6 @@ null
 },
 {
 "ns":"global",
-"key":"nfc",
-"const":"RADIO_NFC",
-"since":21,
-"readable":true,
-"desc":"Constant for use in AIRPLANE_MODE_RADIOS or SATELLITE_MODE_RADIOS to specify NFC radio."
-},
-{
-"ns":"global",
 "key":"night_display_forced_auto_mode_available",
 "const":"NIGHT_DISPLAY_FORCED_AUTO_MODE_AVAILABLE",
 "since":28,
@@ -6523,14 +6499,6 @@ null
 },
 {
 "ns":"global",
-"key":"uwb",
-"const":"RADIO_UWB",
-"since":34,
-"readable":true,
-"desc":"Constant for use in SATELLITE_MODE_RADIOS to specify UWB radio."
-},
-{
-"ns":"global",
 "key":"uwb_enabled",
 "const":"UWB_ENABLED",
 "since":32,
@@ -6786,14 +6754,6 @@ null
 "removedAfter":27,
 "hidden":true,
 "desc":"WFC mode on roaming network. Type: int - see #WFC_IMS_MODE for values"
-},
-{
-"ns":"global",
-"key":"wifi",
-"const":"RADIO_WIFI",
-"since":21,
-"readable":true,
-"desc":"Constant for use in AIRPLANE_MODE_RADIOS or SATELLITE_MODE_RADIOS to specify Wi-Fi radio."
 },
 {
 "ns":"global",
@@ -7389,13 +7349,6 @@ null
 "hidden":true,
 "readable":true,
 "desc":"Setting to turn off poor network avoidance on Wi-Fi. Feature is enabled by default and the setting needs to be set to 0 to disable it."
-},
-{
-"ns":"global",
-"key":"wimax",
-"const":"RADIO_WIMAX",
-"since":21,
-"readable":true
 },
 {
 "ns":"global",
@@ -14038,46 +13991,6 @@ null
 "const":"SHOW_GTALK_SERVICE_STATUS",
 "since":21,
 "readable":true,
-"ctl":{
-"t":"bool",
-"src":"validator"
-}
-},
-{
-"ns":"system",
-"key":"SIP_ADDRESS_ONLY",
-"const":"SIP_ADDRESS_ONLY",
-"since":21,
-"hidden":true,
-"readable":true,
-"ctl":{
-"t":"bool",
-"src":"validator"
-},
-"desc":"One of the sip call options: Only if destination is a SIP address."
-},
-{
-"ns":"system",
-"key":"SIP_ALWAYS",
-"const":"SIP_ALWAYS",
-"since":21,
-"hidden":true,
-"readable":true,
-"ctl":{
-"t":"bool",
-"src":"validator"
-},
-"desc":"One of the sip call options: Always use SIP with network access."
-},
-{
-"ns":"system",
-"key":"SIP_ASK_ME_EACH_TIME",
-"const":"SIP_ASK_ME_EACH_TIME",
-"since":21,
-"hidden":true,
-"readable":true,
-"deprecated":true,
-"deprecatedNote":"Use SIP_ALWAYS or SIP_ADDRESS_ONLY instead. Formerly used to indicate that the user should be prompted each time a call is made whether it should be placed using SIP. The com.android.providers.settings.DatabaseHelper replaces this with SIP_ADDRESS_ONLY.",
 "ctl":{
 "t":"bool",
 "src":"validator"

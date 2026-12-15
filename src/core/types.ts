@@ -1,10 +1,13 @@
-export type Table = 'system' | 'secure' | 'global';
-export const TABLES: Table[] = ['system', 'secure', 'global'];
-export const TABLE_NAMES: Record<Table, string> = { system: 'System', secure: 'Secure', global: 'Global' };
+/** The three settings-provider tables, plus device config flags ("namespace/flag"), which need Shizuku. */
+export type Table = 'system' | 'secure' | 'global' | 'config';
+export type SettingsTable = Exclude<Table, 'config'>;
+export const TABLES: SettingsTable[] = ['system', 'secure', 'global'];
+export const ALL_TABLES: Table[] = ['system', 'secure', 'global', 'config'];
+export const TABLE_NAMES: Record<Table, string> = { system: 'System', secure: 'Secure', global: 'Global', config: 'Device config' };
 
 /** One key described by the catalog (generated from the Android source by scripts/gen-catalog.py). */
 export interface CatalogKey {
-  ns: Table;
+  ns: SettingsTable;
   key: string;
   const: string;
   since: number;
@@ -52,7 +55,7 @@ export interface Entry {
   cat?: CatalogKey;
 }
 
-export type ReadMethod = 'shell' | 'provider' | 'probe' | 'demo';
+export type ReadMethod = 'shell' | 'provider' | 'probe' | 'demo' | 'unavailable';
 
 export interface Listing {
   ns: Table;

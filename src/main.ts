@@ -4,7 +4,7 @@ import type { Catalog } from './core/types';
 import { newer, validCatalog } from './core/catalog';
 import { createDevice } from './platform';
 import { app } from './ui/app';
-import { mountShell, installKeys, renderShell } from './ui/shell';
+import { mountShell, installKeys, renderShell, closeRibbon } from './ui/shell';
 import { onError, onAfterRun, run } from './ui/registry';
 import { alertBox } from './ui/dialogs';
 import { applyTheme } from './ui/commands';
@@ -38,7 +38,7 @@ async function start() {
   root.replaceChildren(top, main, bottom);
   mountShell(top, bottom);
   onError((id, e) => void alertBox('Could not do that', `${(e as Error)?.message ?? e}\n\n(${id})`));
-  onAfterRun(() => renderShell());
+  onAfterRun(() => { closeRibbon(); renderShell(); });
   installKeys();
 
   app.catalog = newer(await bundledCatalog(), storedCatalog());

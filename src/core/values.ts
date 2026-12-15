@@ -29,6 +29,12 @@ export function shq(s: string): string {
 }
 
 export function adbCommand(ns: string, key: string, value: string | null, withAdb = true): string {
+  if (ns === 'config') {
+    const i = key.indexOf('/');
+    const [space, flag] = [key.slice(0, i), key.slice(i + 1)];
+    const c = value === null ? `device_config delete ${shq(space)} ${shq(flag)}` : `device_config put ${shq(space)} ${shq(flag)} ${shq(value)}`;
+    return withAdb ? `adb shell ${shq(c)}` : c;
+  }
   const cmd = value === null ? `settings delete ${ns} ${shq(key)}` : `settings put ${ns} ${shq(key)} ${shq(value)}`;
   return withAdb ? `adb shell ${shq(cmd)}` : cmd;
 }

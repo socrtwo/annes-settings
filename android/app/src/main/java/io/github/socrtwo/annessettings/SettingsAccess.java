@@ -68,7 +68,31 @@ public final class SettingsAccess {
         }
     }
 
+    public static final String CONFIG = "config";
+
+    /** Device config flags ("namespace/flag"), which only the shell can read or write. */
+    static Listing listConfig(Context ctx) {
+        Listing r = new Listing();
+        ShellClient shell = ShellClient.get(ctx);
+        if (!shell.granted()) { r.method = "unavailable"; return r; }
+        try {
+            ShellClient.Result res = shell.exec("device_config", "list");
+            if (res.code == 0) { parseList(res.output, r.values); r.method = "shell"; }
+            else r.method = "unavailable";
+        } catch (Exception e) {
+            r.method = "unavailable";
+        }
+        return r;
+    }
+
+    static String[] splitFlag(String key) {
+        int slash = key.indexOf('/');
+        if (slash <= 0 || slash == key.length() - 1) throw new IllegalArgumentException("A device config flag is namespace/flag, for example runtime_native/usap_pool_enabled.");
+        return new String[]{key.substring(0, slash), key.substring(slash + 1)};
+    }
+
     public static Listing list(Context ctx, String table, Collection<String> probeKeys, boolean useShell) {
+        if (CONFIG.equals(table)) return listConfig(ctx);
         Listing r = new Listing();
         if (useShell) {
             ShellClient shell = ShellClient.get(ctx);
@@ -114,6 +138,18 @@ public final class SettingsAccess {
     }
 
     public static String get(Context ctx, String table, String key) {
+        if (CONFIG.equals(table)) {
+            String[] f = splitFlag(key);
+            try {
+                ShellClient.Result res = ShellClient.get(ctx).exec("device_config", "get", f[0], f[1]);
+                String v = res.output.trim();
+                return res.code != 0 || "null".equals(v) ? null : v;
+            } catch (SecurityException e) {
+                throw e;
+            } catch (Exception e) {
+                throw new SecurityException("Device config flags need Shizuku.");
+            }
+        }
         ContentResolver cr = ctx.getContentResolver();
         switch (table) {
             case "system": return Settings.System.getString(cr, key);
@@ -136,8 +172,17 @@ public final class SettingsAccess {
      * Throws SecurityException with a plain explanation when access is missing.
      */
     public static String put(Context ctx, String table, String key, String value, boolean preferShell) throws Exception {
-        uri(table);
         ShellClient shell = ShellClient.get(ctx);
+        if (CONFIG.equals(table)) {
+            if (!shell.granted()) throw new SecurityException("Device config flags can be changed only through Shizuku.");
+            String[] f = splitFlag(key);
+            ShellClient.Result res = value == null
+                    ? shell.exec("device_config", "delete", f[0], f[1])
+                    : shell.exec("device_config", "put", f[0], f[1], value);
+            if (res.code != 0) throw new IllegalStateException(res.output.trim().isEmpty() ? "device_config exited with " + res.code : res.output.trim());
+            return "shell";
+        }
+        uri(table);
         if (preferShell && shell.granted()) {
             ShellClient.Result res = value == null
                     ? shell.exec("settings", "delete", table, key)
@@ -174,6 +219,22 @@ public final class SettingsAccess {
         }
         if (!ok) throw new IllegalStateException("Android refused to write " + key + ".");
         return "provider";
+    }
+
+    /** "none", "persistent" or "until_reboot": whether the server may overwrite device config changes. */
+    public static String configSync(Context ctx) {
+        try {
+            ShellClient.Result r = ShellClient.get(ctx).exec("device_config", "get_sync_disabled_for_tests");
+            return r.code == 0 ? r.output.trim() : "unknown";
+        } catch (Exception e) {
+            return "unknown";
+        }
+    }
+
+    public static void setConfigSync(Context ctx, String mode) throws Exception {
+        if (!mode.matches("none|persistent|until_reboot")) throw new IllegalArgumentException("Unknown mode " + mode);
+        ShellClient.Result r = ShellClient.get(ctx).exec("device_config", "set_sync_disabled_for_tests", mode);
+        if (r.code != 0) throw new IllegalStateException(r.output.trim());
     }
 
     static String secureHelp() {

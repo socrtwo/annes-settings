@@ -31,11 +31,17 @@ About Anne's Settings | file.about | | SUITE |
 
 @tab home | Home | Browse, search, read and change settings
 
+## Go
+Settings Home | home.home | Alt+Home | NEW | categories like Android's Settings app: Network & internet, Display, Sound, Battery…
+All Keys | home.allKeys | | NEW | every raw key in every table, with filters
+Back | home.back | Alt+Left | SUITE |
+
 ## Tables
 All Tables | home.nsAll | Ctrl+0 | NEW |
 System | home.nsSystem | Ctrl+1 | AOSP | Settings.System: user preferences such as brightness, sounds and fonts
 Secure | home.nsSecure | Ctrl+2 | AOSP | Settings.Secure: per-user settings that apps may read but not write
 Global | home.nsGlobal | Ctrl+3 | AOSP | Settings.Global: device-wide settings shared by all users
+Device Config Flags | home.nsConfig | Ctrl+4 | SHZ | feature flags (device_config), which only the shell can read or change
 
 ## Find
 Find Setting | home.find | Ctrl+F | SUITE | searches keys, values and descriptions
@@ -83,7 +89,7 @@ Notify on Value Changes | watch.notifyValues | | NEW | also notifies when a favo
 @tab access | Access | How much Anne's Settings may read and write, and how to give it more
 
 ## Status
-Access Status | access.status | | NEW | read and write access for each table and which method is in use
+Access and Options | access.status | | NEW | a settings page: Shizuku, permissions, notifications, background checks, list options
 Test Write Access | access.test | | NEW | writes a value and puts it back to prove a table is writable
 
 ## Grant
@@ -91,6 +97,7 @@ Allow Modify System Settings | access.writeSystem | | AOSP | opens Android's own
 Grant Secure Access with ADB… | access.adbGrant | | ADB | shows and copies the pm grant command for WRITE_SECURE_SETTINGS, for a computer or Termux with wireless debugging
 Use Shizuku | access.shizuku | | SHZ | full shell access for reading hidden keys and adding or deleting keys
 Grant Secure Access with Shizuku | access.shizukuGrant | | SHZ,NEW | grants WRITE_SECURE_SETTINGS to the app once, through Shizuku, so writing works without Shizuku later
+Keep My Flag Changes | access.keepFlags | | SHZ | stops Google's servers from overwriting device config flags you changed (device_config set_sync_disabled_for_tests persistent)
 
 @tab tools | Tools | Catalog and app updates, device facts
 

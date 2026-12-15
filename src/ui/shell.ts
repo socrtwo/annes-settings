@@ -9,7 +9,7 @@ const MENUS_KEY = 'annes-settings.menus';
 const TAB_KEY = 'annes-settings.tab';
 const CUSTOM_TAB_KEY = 'annes-settings.customTab';
 
-export const DEFAULT_QAT = ['home.refresh', 'file.snapshot', 'home.revert', 'watch.scan'];
+export const DEFAULT_QAT = ['home.home', 'home.back', 'home.refresh', 'file.snapshot', 'home.revert', 'watch.scan'];
 
 export function getQat(): string[] {
   try { return JSON.parse(localStorage.getItem(QAT_KEY) ?? 'null') ?? DEFAULT_QAT; } catch { return DEFAULT_QAT; }
@@ -23,7 +23,13 @@ export function getCustomTab(): { name: string; ids: string[] } | null {
 export function setCustomTab(t: { name: string; ids: string[] } | null) { localStorage.setItem(CUSTOM_TAB_KEY, JSON.stringify(t)); renderShell(); }
 
 let activeTab = localStorage.getItem(TAB_KEY) ?? 'home';
-export function setActiveTab(key: string) { activeTab = key; localStorage.setItem(TAB_KEY, key); renderShell(); }
+/** On phones the ribbon body is folded away until a tab is tapped, so the settings get the screen. */
+let ribbonOpen = false;
+export function setActiveTab(key: string) {
+  ribbonOpen = key === activeTab ? !ribbonOpen : true;
+  activeTab = key; localStorage.setItem(TAB_KEY, key); renderShell();
+}
+export function closeRibbon() { if (ribbonOpen) { ribbonOpen = false; renderShell(); } }
 
 function cmdButton(id: string, small = false) {
   const m = commandMeta(id);
@@ -54,7 +60,7 @@ function ribbon() {
   });
   const body = h('div.ribbon-body', { role: 'tabpanel' },
     tab.groups.map((g) => h('div.group', h('div.group-cmds', g.commands.filter((c) => c.inTabs).map((c) => cmdButton(c.id, false))), h('div.group-name', g.name))));
-  return h('div.ribbon', strip, body);
+  return h('div.ribbon', { class: ribbonOpen ? 'ribbon open' : 'ribbon' }, strip, body);
 }
 
 let openMenu: HTMLElement | null = null;

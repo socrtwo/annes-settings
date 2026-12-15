@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-15
+
+- Home now looks like Android's Settings app: categories, plain names, the current value in words, a one- or two-sentence explanation and a switch or drop-down in each row; common settings first, the rest under More settings. All keys keeps the raw list.
+- Every setting has an explanation: written for well-known settings, Android's description trimmed to two sentences, or an inference from the name (labeled).
+- Hidden settings get the same controls, disabled with a Turn on Shizuku button until Shizuku is running.
+- Device config flags (device_config) as a fourth table through Shizuku, grouped by namespace, with controls, ADB export and Keep My Flag Changes.
+- Access is now a settings page with switches and status rows.
+- On phones the ribbon folds away until a tab is tapped; Back and Settings Home are on the quick bar.
+- The catalog no longer lists value constants (RADIO_*, SIP_*) as settings.
+
 ## 0.2.0 — 2026-12-14
 
 - Every setting now has a control that fits it: switches, radio buttons, drop-downs, sliders, number steppers with presets, duration presets, flag checkboxes, list editors (add, remove, reorder) and checked text fields for packages, components, host names, JSON and colors. Switches, radio buttons, drop-downs and presets apply at once; sliders apply when released; typed values apply with Apply or Enter.

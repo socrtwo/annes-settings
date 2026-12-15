@@ -54,7 +54,7 @@ function setSnapshots(s: Snapshot[]) {
 
 function currentValues(): Snapshot['values'] {
   const v: Snapshot['values'] = { system: {}, secure: {}, global: {} };
-  for (const e of app.entries) if (e.present) v[e.ns][e.key] = e.value;
+  for (const e of app.entries) if (e.present) (v[e.ns] ??= {})[e.key] = e.value;
   return v;
 }
 
@@ -195,6 +195,19 @@ register('file.about', () => alertBox("About Anne's Settings",
 
 register('home.nsAll', { run: () => app.setView({ ns: 'all' }), checked: () => app.view.ns === 'all' });
 for (const t of TABLES) register(`home.ns${TABLE_NAMES[t]}`, { run: () => app.setView({ ns: t }), checked: () => app.view.ns === t });
+register('home.home', () => { app.query = ''; app.go({ kind: 'home' }); });
+register('home.allKeys', () => app.setView({ show: 'all', ns: 'all' }));
+register('home.back', () => app.back());
+register('home.nsConfig', { run: () => app.setView({ ns: 'config' }), checked: () => app.view.ns === 'config' });
+register('access.keepFlags', {
+  enabled: () => !app.device?.native || !!app.info?.access.shizukuGranted,
+  run: async () => {
+    const now = await app.device.getConfigSync();
+    const next = now === 'persistent' ? 'none' : 'persistent';
+    await app.device.setConfigSync(next);
+    toast(next === 'persistent' ? 'Flag changes will be kept' : 'Flags may update from Google again');
+  },
+});
 register('home.find', () => { const f = document.getElementById('find') as HTMLInputElement | null; f?.focus(); f?.select(); });
 register('home.refresh', () => app.refresh());
 
@@ -308,7 +321,7 @@ register('watch.live', {
   run: async () => {
     app.liveOn = !app.liveOn;
     await app.device.observe(app.liveOn, async (ns, key) => {
-      if (!key || !TABLES.includes(ns)) return;
+      if (!key || !TABLES.includes(ns as never)) return;
       const value = await app.reread(ns, key);
       app.live.unshift({ ns, key, value, time: Date.now() });
       app.live.splice(200);
@@ -353,18 +366,7 @@ register('watch.notifyValues', {
 
 // ------------------------------------------------------------------------------------------ access
 
-register('access.status', async () => {
-  const a = await app.device.access();
-  const m = app.methods;
-  const yes = (b: boolean) => (b ? 'Yes' : 'No');
-  await showPanel('Access Status', h('div',
-    h('table.facts', h('tbody',
-      TABLES.map((t) => h('tr', h('th', TABLE_NAMES[t]), h('td', `read with ${m[t] ?? '—'}`), h('td', `write: ${t === 'system' ? (a.shizukuGranted ? 'Yes (Shizuku)' : a.writeSystem ? 'public keys' : 'No') : a.shizukuGranted ? 'Yes (Shizuku)' : yes(a.writeSecure)}`))),
-      h('tr', h('th', 'Shizuku'), h('td', a.shizukuRunning ? 'running' : 'not running'), h('td', a.shizukuGranted ? 'allowed' : 'not allowed')),
-      h('tr', h('th', 'Notifications'), h('td', yes(a.notifications)), h('td', '')))),
-    app.unreadableCount ? h('p', `${app.unreadableCount} documented hidden keys are not readable by apps on Android 12 and later. With Shizuku, Anne's Settings reads them through the shell.`) : null,
-    h('p.muted', 'Read methods: shell = every key through Shizuku; provider = the whole table as Android shows it to apps; probe = documented keys one by one.')));
-});
+register('access.status', () => app.go({ kind: 'access' }));
 
 register('access.test', async () => {
   const lines: string[] = [];

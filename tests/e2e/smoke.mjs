@@ -1,5 +1,6 @@
-// Browser test of the web build with the demonstration device: list, search, details, edit, revert, snapshot.
-// Needs a build (npm run build) and Playwright with Chromium. Writes screenshots to test-results/.
+// Browser test of the web build with the demonstration device, at phone and desktop sizes:
+// home categories, a category page, presets, list switches and drop-downs, a slider, revert,
+// search, feature flags, the Access page, All keys and command search. Screenshots go to test-results/.
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
@@ -22,69 +23,83 @@ const fail = (m) => { console.error('FAIL:', m); process.exitCode = 1; };
 const browser = await chromium.launch();
 try {
   for (const [name, viewport] of [['phone', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 800 }]]) {
+    const phone = viewport.width < 760;
     const page = await browser.newPage({ viewport });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error' && !/api\.github|githubusercontent|Failed to load resource/.test(m.text())) errors.push(m.text()); });
     page.on('dialog', (d) => d.dismiss());
+    const back = async () => { if (phone) await page.locator('.details .back').click(); };
+    const curval = () => page.locator('.details .curval').textContent();
+
     await page.goto(url);
-    await page.waitForSelector('.row', { timeout: 15000 });
-    const rows = await page.locator('.row').count();
-    if (rows < 100) fail(`${name}: only ${rows} rows`);
-    await page.screenshot({ path: `test-results/${name}-list.png` });
+    await page.waitForSelector('.navrow', { timeout: 15000 });
+    if ((await page.locator('.navrow').count()) < 12) fail(`${name}: too few categories on Home`);
+    await page.screenshot({ path: `test-results/${name}-home.png` });
 
-    await page.fill('#find', 'animator duration');
+    // Display ▸ Screen timeout: preset buttons, then Revert
+    await page.locator('.navrow', { hasText: 'Display' }).click();
+    await page.locator('.frow', { hasText: 'Screen timeout' }).first().click();
+    await page.locator('.details .preset', { hasText: '2 min' }).click();
     await page.waitForTimeout(150);
-    const first = await page.locator('.row .key').first().textContent();
-    if (first !== 'animator_duration_scale') fail(`${name}: search found ${first}`);
-    await page.locator('.row').first().click();
-    await page.waitForSelector('.detail-key');
-    await page.screenshot({ path: `test-results/${name}-details.png` });
-
-    // change with the drop-down, then revert
-    await page.selectOption('section.change select', '0.5');
-    await page.waitForTimeout(200);
-    const v = await page.locator('.value-big').textContent();
-    if (v !== '0.5') fail(`${name}: value after choosing 0.5× is ${v}`);
-    await page.screenshot({ path: `test-results/${name}-control.png` });
+    if ((await curval()) !== '2 min') fail(`${name}: screen timeout shows ${await curval()} after choosing 2 min`);
+    await page.screenshot({ path: `test-results/${name}-timeout.png` });
     await page.locator('.details button', { hasText: 'Revert' }).click();
     await page.waitForTimeout(150);
-    const back = await page.locator('.value-big').textContent();
-    if (back === '0.5') fail(`${name}: revert did not change the value`);
-    if (viewport.width < 760) await page.locator('.details .back').click();
+    if ((await curval()) === '2 min') fail(`${name}: Revert did not change screen timeout`);
+    await back();
 
-    // a switch right in the list
-    await page.fill('#find', 'auto_caps');
+    // Display ▸ Brightness: slider
+    await page.locator('.frow', { hasText: /^Brightness/ }).first().click();
+    await page.locator('.details input[type=range]').fill('200');
+    await page.locator('.details input[type=range]').dispatchEvent('change');
     await page.waitForTimeout(150);
-    const row = page.locator('.row', { has: page.locator('.key', { hasText: /^auto_caps$/ }) });
-    const sw = row.locator('input[role=switch]');
+    if ((await curval()) !== '200') fail(`${name}: brightness slider shows ${await curval()}`);
+    await back();
+    await page.locator('.pagehead .back').click();
+
+    // search, then a drop-down in the list
+    await page.fill('#find', 'animator duration');
+    await page.waitForTimeout(150);
+    const row = page.locator('.frow', { hasText: 'Animator duration scale' }).first();
+    await row.locator('select').selectOption('0.5');
+    await page.waitForTimeout(150);
+    if (!(await row.locator('.fsum').textContent()).startsWith('0.5×')) fail(`${name}: list drop-down did not change the summary`);
+    await page.fill('#find', '');
+
+    // Accessibility ▸ a switch in the list
+    await page.locator('.navrow', { hasText: 'Accessibility' }).click();
+    const sw = page.locator('.frow input[role=switch]').first();
     const before = await sw.isChecked();
-    await row.locator('.switch').click();
-    await page.waitForTimeout(200);
-    if ((await sw.isChecked()) === before) fail(`${name}: the list switch did not change`);
-    await page.fill('#find', '');
-
-    // a slider in the details
-    await page.fill('#find', 'screen_brightness');
+    await page.locator('.frow .switch').first().click();
     await page.waitForTimeout(150);
-    await page.locator('.row', { has: page.locator('.key', { hasText: /^screen_brightness$/ }) }).click();
-    await page.locator('section.change input[type=range]').fill('200');
-    await page.locator('section.change input[type=range]').dispatchEvent('change');
-    await page.waitForTimeout(200);
-    if ((await page.locator('.value-big').textContent()) !== '200') fail(`${name}: slider did not write 200`);
-    if (viewport.width < 760) await page.locator('.details .back').click();
-    await page.fill('#find', '');
+    if ((await sw.isChecked()) === before) fail(`${name}: list switch did not change`);
+    await page.screenshot({ path: `test-results/${name}-accessibility.png` });
+    await page.locator('.pagehead .back').click();
 
-    // command search finds and runs a command
-    await page.keyboard.press('Escape');
+    // feature flags
+    await page.locator('.navrow', { hasText: 'Feature flags' }).click();
+    if ((await page.locator('.frow').count()) < 5) fail(`${name}: feature flags not listed`);
+    await page.locator('.pagehead .back').click();
+
+    // Access page
+    await page.locator('.navrow', { hasText: 'Access' }).last().click();
+    if ((await page.locator('.accesspage input[role=switch]').count()) < 5) fail(`${name}: Access page lacks switches`);
+    await page.screenshot({ path: `test-results/${name}-access.png` });
+    await page.locator('.pagehead .back').click();
+
+    // Changed by me (raw key list): screen timeout, brightness, animator scale, the switch
+    await page.locator('.navrow', { hasText: 'Changed by me' }).click();
+    await page.waitForSelector('.row');
+    const changed = await page.locator('.row').count();
+    if (changed !== 4) fail(`${name}: Changed by me shows ${changed} rows`);
+
+    // command search runs a command
     await page.keyboard.press('Alt+q');
     await page.waitForSelector('.search-results .result');
-    await page.keyboard.type('changed by me');
+    await page.keyboard.type('settings home');
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(200);
-    const changed = await page.locator('.row').count();
-    if (changed !== 3) fail(`${name}: Changed by Me shows ${changed} rows`);
-    await page.screenshot({ path: `test-results/${name}-changed.png` });
+    await page.waitForSelector('.navrow');
 
     if (errors.length) fail(`${name}: page errors: ${errors.join(' | ')}`);
     await page.close();

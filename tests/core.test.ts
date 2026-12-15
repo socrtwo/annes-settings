@@ -91,8 +91,8 @@ describe('values', () => {
 });
 
 describe('snapshots', () => {
-  const a = { system: { a: '1', b: '2' }, secure: {}, global: { g: 'x' } };
-  const b = { system: { a: '1', b: '3', c: '4' }, secure: {}, global: {} };
+  const a = { system: { a: '1', b: '2' }, secure: {}, global: { g: 'x' } } as any;
+  const b = { system: { a: '1', b: '3', c: '4' }, secure: {}, global: {} } as any;
   it('diffs', () => {
     const d = diff(a, b);
     expect(d.changed).toEqual([{ ns: 'system', key: 'b', from: '2', to: '3' }]);

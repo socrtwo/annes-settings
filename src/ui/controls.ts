@@ -176,19 +176,35 @@ export function renderControl(e: Entry, commit: Commit, disabled = false): HTMLE
 }
 
 /** A compact control for a list row (switches and drop-downs), or null. */
-export function renderInline(e: Entry, commit: Commit): HTMLElement | null {
+export function renderInline(e: Entry, commit: Commit, disabled = false): HTMLElement | null {
   if (!e.present || e.unreadable) return null;
   const c = controlFor(e);
   const v = e.present ? e.value : null;
   if (c.kind === 'switch' && (v === null || v === c.on || v === c.off)) {
-    const box = h('input', { type: 'checkbox', role: 'switch', checked: v === c.on, 'aria-label': `${e.key}: ${displayValue(e, c)}` }) as HTMLInputElement;
+    const box = h('input', { type: 'checkbox', role: 'switch', checked: v === c.on, disabled, 'aria-label': `${e.key}: ${displayValue(e, c)}` }) as HTMLInputElement;
     box.addEventListener('click', (ev) => ev.stopPropagation());
     box.addEventListener('change', () => void commit(box.checked ? c.on : c.off));
     return h('label.switch.small', { onclick: (ev: Event) => ev.stopPropagation() }, box, h('span.track', h('span.thumb')));
   }
   if (c.kind === 'choice' || (c.kind === 'duration' && v !== null && c.presets.includes(+v))) {
     const options = c.kind === 'choice' ? c.options : c.presets.map((p) => ({ value: String(p), label: formatDuration(p, c.unit) }));
-    return selectBox(options, v, commit, e.key, true);
+    const sel = selectBox(options, v, commit, e.key, true);
+    sel.disabled = disabled;
+    return sel;
   }
   return null;
+}
+
+/** A row of a settings page: title, explanation, and a switch on the right. */
+export function switchRow(label: string, explanation: string, checked: boolean, onchange: (on: boolean) => void | Promise<void>, disabled = false): HTMLElement {
+  const box = h('input', { type: 'checkbox', role: 'switch', checked, disabled, 'aria-label': label }) as HTMLInputElement;
+  box.addEventListener('change', () => void onchange(box.checked));
+  return h('label.frow.setrow', { class: `frow setrow${disabled ? ' absent' : ''}` },
+    h('div.ftext', h('div.fname', label), h('div.fexp', explanation)),
+    h('div.fctl', h('span.switch.small', box, h('span.track', h('span.thumb')))));
+}
+
+/** A row with a status and an action button. */
+export function actionRow(label: string, status: string, explanation: string, actions: HTMLElement[]): HTMLElement {
+  return h('div.frow.setrow', h('div.ftext', h('div.fname', label), h('div.fsum', status), h('div.fexp', explanation)), actions.length ? h('div.fctl.col', actions) : null);
 }

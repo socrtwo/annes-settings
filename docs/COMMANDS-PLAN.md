@@ -2,7 +2,7 @@
 
 > **Plan. Generated file:** edit [commands-plan.src.txt](commands-plan.src.txt) and run `python3 scripts/gen-plan.py`. This is the inventory the command registry is built from. A command is registered in the app only when it works; [COMMANDS.md](COMMANDS.md) lists which are implemented.
 
-**75 commands** on 8 tabs. Every command can go on the Quick Access Bar, on a custom tab, in the classic menu bar, on a keyboard shortcut or in a macro, and is found by command search (Alt+Q). The classic menu bar has one menu per tab, including an **AI** menu. Shortcuts are planned defaults and can all be rebound.
+**80 commands** on 8 tabs. Every command can go on the Quick Access Bar, on a custom tab, in the classic menu bar, on a keyboard shortcut or in a macro, and is found by command search (Alt+Q). The classic menu bar has one menu per tab, including an **AI** menu. Shortcuts are planned defaults and can all be rebound.
 
 ## Origins
 
@@ -20,9 +20,9 @@
 | Tab | Commands | What it is for |
 |---|---|---|
 | [File](#file) | 11 | Snapshots of the device's settings: take, open, compare, restore and export; options |
-| [Home](#home) | 23 | Browse, search, read and change settings |
+| [Home](#home) | 27 | Browse, search, read and change settings |
 | [Watch](#watch) | 8 | Find new settings after Android updates and watch values change |
-| [Access](#access) | 6 | How much Anne's Settings may read and write, and how to give it more |
+| [Access](#access) | 7 | How much Anne's Settings may read and write, and how to give it more |
 | [Tools](#tools) | 6 | Catalog and app updates, device facts |
 | [AI](#ai) | 8 | Optional AI help: explain settings and find the key for what you want to change |
 | [View](#view) | 8 | Theme, density and menus |
@@ -62,6 +62,14 @@ Snapshots of the device's settings: take, open, compare, restore and export; opt
 
 Browse, search, read and change settings.
 
+### Go
+
+| Command | Id | Shortcut | Origins | Notes |
+|---|---|---|---|---|
+| Settings Home | `home.home` | `Alt+Home` | NEW | categories like Android's Settings app: Network & internet, Display, Sound, Battery… |
+| All Keys | `home.allKeys` |  | NEW | every raw key in every table, with filters |
+| Back | `home.back` | `Alt+Left` | SUITE |  |
+
 ### Tables
 
 | Command | Id | Shortcut | Origins | Notes |
@@ -70,6 +78,7 @@ Browse, search, read and change settings.
 | System | `home.nsSystem` | `Ctrl+1` | AOSP | Settings.System: user preferences such as brightness, sounds and fonts |
 | Secure | `home.nsSecure` | `Ctrl+2` | AOSP | Settings.Secure: per-user settings that apps may read but not write |
 | Global | `home.nsGlobal` | `Ctrl+3` | AOSP | Settings.Global: device-wide settings shared by all users |
+| Device Config Flags | `home.nsConfig` | `Ctrl+4` | SHZ | feature flags (device_config), which only the shell can read or change |
 
 ### Find
 
@@ -145,7 +154,7 @@ How much Anne's Settings may read and write, and how to give it more.
 
 | Command | Id | Shortcut | Origins | Notes |
 |---|---|---|---|---|
-| Access Status | `access.status` |  | NEW | read and write access for each table and which method is in use |
+| Access and Options | `access.status` |  | NEW | a settings page: Shizuku, permissions, notifications, background checks, list options |
 | Test Write Access | `access.test` |  | NEW | writes a value and puts it back to prove a table is writable |
 
 ### Grant
@@ -156,6 +165,7 @@ How much Anne's Settings may read and write, and how to give it more.
 | Grant Secure Access with ADB… | `access.adbGrant` |  | ADB | shows and copies the pm grant command for WRITE_SECURE_SETTINGS, for a computer or Termux with wireless debugging |
 | Use Shizuku | `access.shizuku` |  | SHZ | full shell access for reading hidden keys and adding or deleting keys |
 | Grant Secure Access with Shizuku | `access.shizukuGrant` |  | SHZ, NEW | grants WRITE_SECURE_SETTINGS to the app once, through Shizuku, so writing works without Shizuku later |
+| Keep My Flag Changes | `access.keepFlags` |  | SHZ | stops Google's servers from overwriting device config flags you changed (device_config set_sync_disabled_for_tests persistent) |
 
 ## Tools
 

@@ -39,7 +39,8 @@ RELEASES = [
 VALIDATOR_URL = 'https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/{tag}/packages/SettingsProvider/src/android/provider/settings/validators/{name}.java'
 VALIDATOR_FILES = ['SettingsValidators', 'SystemSettingsValidators', 'SecureSettingsValidators', 'GlobalSettingsValidators']
 NAMESPACES = {'System': 'system', 'Secure': 'secure', 'Global': 'global'}
-NOT_KEYS = re.compile(r'^(ACTION_|EXTRA_|AUTHORITY|CALL_METHOD|CONTENT_|SYS_PROP|ZEN_MODE_CONFIG_|NAME_EQ_|_ID$)')
+NOT_KEYS = re.compile(r'^(ACTION_|EXTRA_|AUTHORITY|CALL_METHOD|CONTENT_|SYS_PROP|ZEN_MODE_CONFIG_|NAME_EQ_|_ID$|RADIO_(BLUETOOTH|CELL|NFC|UWB|WIFI|WIMAX)$|SIP_(ADDRESS_ONLY|ALWAYS|ASK_ME_EACH_TIME)$)')
+# String constants that are values of another setting, not keys of their own
 KEY_VALUE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:\-]*$')
 
 

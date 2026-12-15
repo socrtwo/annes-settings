@@ -1,5 +1,5 @@
-import type { Change, Table } from './types';
-import { TABLES } from './types';
+import type { Change, SettingsTable, Table } from './types';
+import { ALL_TABLES, TABLES } from './types';
 import { adbCommand, shq } from './values';
 
 export interface Snapshot {
@@ -10,7 +10,8 @@ export interface Snapshot {
   app: string;
   device: { manufacturer: string; model: string; release: string; sdk: number; fingerprint: string };
   method: Partial<Record<Table, string>>;
-  values: Record<Table, Record<string, string | null>>;
+  /** device config flags (config) are present only when they were readable (Shizuku) */
+  values: Record<SettingsTable, Record<string, string | null>> & { config?: Record<string, string | null> };
 }
 
 export function parseSnapshot(text: string): Snapshot {
@@ -36,7 +37,7 @@ export interface Diff {
 /** What changed going from a to b. */
 export function diff(a: Snapshot['values'], b: Snapshot['values']): Diff {
   const d: Diff = { added: [], removed: [], changed: [] };
-  for (const ns of TABLES) {
+  for (const ns of ALL_TABLES) {
     const x = a[ns] ?? {}, y = b[ns] ?? {};
     for (const k of Object.keys(y).sort()) {
       if (!(k in x)) d.added.push({ ns, key: k, value: y[k] });

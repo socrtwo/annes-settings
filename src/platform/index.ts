@@ -32,6 +32,9 @@ export interface Device {
   requestShizuku(): Promise<{ granted: boolean; asked?: boolean }>;
   grantSecureWithShizuku(): Promise<Access>;
   setUseShell(v: boolean): Promise<void>;
+  /** device config sync: 'none' (Google may overwrite flags), 'persistent', 'until_reboot', or 'unknown' */
+  getConfigSync(): Promise<string>;
+  setConfigSync(mode: 'none' | 'persistent' | 'until_reboot'): Promise<void>;
   requestNotifications(): Promise<boolean>;
   checkAppUpdate(): Promise<AppUpdate>;
   updateCatalog(): Promise<{ updated: boolean; latestApi?: number; count?: number; reason?: string; catalog?: Catalog }>;
@@ -59,6 +62,8 @@ interface NativePlugin {
   requestShizuku(): Promise<{ granted: boolean; asked?: boolean }>;
   grantSecureWithShizuku(): Promise<Access>;
   setUseShell(o: { value: boolean }): Promise<void>;
+  getConfigSync(): Promise<{ mode: string }>;
+  setConfigSync(o: { mode: string }): Promise<void>;
   checkPermissions(): Promise<{ notifications: string }>;
   requestPermissions(o?: { permissions: string[] }): Promise<{ notifications: string }>;
   checkAppUpdate(): Promise<AppUpdate>;
@@ -95,6 +100,8 @@ class AndroidDevice implements Device {
   requestShizuku() { return this.p.requestShizuku(); }
   grantSecureWithShizuku() { return this.p.grantSecureWithShizuku(); }
   setUseShell(value: boolean) { return this.p.setUseShell({ value }); }
+  async getConfigSync() { return (await this.p.getConfigSync()).mode; }
+  setConfigSync(mode: string) { return this.p.setConfigSync({ mode }); }
   async requestNotifications() {
     const s = await this.p.checkPermissions();
     if (s.notifications === 'granted') return true;
@@ -120,11 +127,12 @@ export class DemoDevice implements Device {
     let saved: any = null;
     try { saved = persist ? JSON.parse(localStorage.getItem(DEMO_KEY) ?? 'null') : null; } catch { /* no storage */ }
     this.tables = saved ?? DemoDevice.sample(catalog, sdk);
+    this.tables.config ??= DemoDevice.sample(null, sdk).config;
     this.persist = persist;
   }
   private persist: boolean;
   static sample(cat: Catalog | null, sdk: number) {
-    const t: Record<Table, Record<string, string | null>> = { system: {}, secure: {}, global: {} };
+    const t: Record<Table, Record<string, string | null>> = { system: {}, secure: {}, global: {}, config: {} };
     let i = 0;
     for (const k of cat?.keys ?? []) {
       if (k.since > sdk || (k.removedAfter && k.removedAfter < sdk)) continue;
@@ -133,6 +141,11 @@ export class DemoDevice implements Device {
       t[k.ns][k.key] = /scal(e|ing)|float/.test(d) ? '1.0' : /whether|1 = |enable/.test(d) ? String(i % 2) : /timeout|millis|ms\b|seconds/.test(d) ? String(1000 * (i % 30 + 1)) : /\b(uri|url|package|component)\b/.test(d) ? '' : String(i % 5);
     }
     t.global['oem_demo_feature_flag'] = '1';
+    Object.assign(t.config, {
+      'runtime_native/usap_pool_enabled': 'true', 'systemui/notification_shade_blur': 'false', 'privacy/location_indicators_enabled': 'true',
+      'window_manager/enable_app_compat_reachability': 'false', 'activity_manager/max_cached_processes': '32', 'connectivity/dns_probe_timeout_ms': '3000',
+      'launcher/enable_quick_launch': 'true', 'battery_saver/adaptive_default_policy': 'gps_mode=2',
+    });
     t.secure['vendor_demo_gesture_mode'] = 'swipe';
     return t;
   }
@@ -167,6 +180,9 @@ export class DemoDevice implements Device {
   async requestShizuku(): Promise<{ granted: boolean }> { throw new Error('Shizuku is an Android app; it is used by the Android build.'); }
   async grantSecureWithShizuku(): Promise<Access> { throw new Error('Available in the Android app.'); }
   async setUseShell() {}
+  private sync = 'none';
+  async getConfigSync() { return this.sync; }
+  async setConfigSync(mode: string) { this.sync = mode; }
   async requestNotifications() { return false; }
   async checkAppUpdate(): Promise<AppUpdate> {
     const r = await fetch('https://api.github.com/repos/socrtwo/annes-settings/releases/latest', { headers: { Accept: 'application/json' } });
